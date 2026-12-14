@@ -2,18 +2,21 @@ import { useEffect, useRef, useState } from "react"
 import type { FormEvent, KeyboardEvent as ReactKeyboardEvent } from "react"
 import type { PublicSeatReview } from "../../reviews/types"
 import { askSeatRecommendation } from "../api"
+import type { ExternalEvidence } from "../types"
 import { getComparisonSeatKey, getSeatLabel } from "../seat-comparison"
 import {
   buildSeatAssistantRequest,
   getAssistantReply,
   SEAT_ASSISTANT_WELCOME,
 } from "../seat-assistant-presentation"
+import PerformanceSearchPanel from "./PerformanceSearchPanel"
 import "./seat-assistant-panel.css"
 
 type ChatMessage = {
   id: string
   role: "assistant" | "user"
   text: string
+  externalEvidence?: ExternalEvidence[]
 }
 
 type SeatAssistantPanelProps = {
@@ -51,6 +54,7 @@ export default function SeatAssistantPanel({
   onRemoveComparisonSeat,
 }: SeatAssistantPanelProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [mode, setMode] = useState<"seats" | "performances">("seats")
   const [input, setInput] = useState("")
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: "welcome", role: "assistant", text: SEAT_ASSISTANT_WELCOME },
@@ -63,11 +67,11 @@ export default function SeatAssistantPanel({
   const chatRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && mode === "seats") {
       messageEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
       composerRef.current?.focus()
     }
-  }, [isOpen, messages, isLoading])
+  }, [isOpen, messages, isLoading, mode])
 
   useEffect(() => {
     if (!isOpen) return
@@ -124,7 +128,12 @@ export default function SeatAssistantPanel({
       )
       setMessages((current) => [
         ...current,
-        { id: makeMessageId(), role: "assistant", text: getAssistantReply(result) },
+        {
+          id: makeMessageId(),
+          role: "assistant",
+          text: getAssistantReply(result),
+          externalEvidence: result.externalEvidence,
+        },
       ])
       if (shouldClearComparison) {
         onClearComparison?.()
@@ -206,7 +215,10 @@ export default function SeatAssistantPanel({
               className="seat-comparison-tray-start"
               type="button"
               disabled={comparisonSeats.length < 2}
-              onClick={() => setIsOpen(true)}
+              onClick={() => {
+                setMode("seats")
+                setIsOpen(true)
+              }}
             >
               {comparisonSeats.length < 2 ? "한 자리 더 선택" : "AI에게 비교 질문하기"}
             </button>
@@ -216,85 +228,114 @@ export default function SeatAssistantPanel({
 
       {isOpen ? (
         <section ref={chatRef} className="seat-assistant-chat" aria-label="AI 좌석 도우미">
-          <header className="seat-assistant-chat-header">
-            <div>
-              <p>AI 좌석 도우미</p>
-              <h2>무엇이 궁금해?</h2>
-            </div>
-            <button
-              type="button"
-              aria-label="AI 좌석 도우미 닫기"
-              onClick={() => setIsOpen(false)}
-            >
-              ×
-            </button>
-          </header>
-
-          {comparisonSeats.length ? (
-            <section className="seat-assistant-context" aria-label="질문에 참고할 좌석">
-              <header>
-                <div>
-                  <small>질문에 참고할 좌석</small>
-                  <strong>{comparisonSeats.length}개 선택됨</strong>
-                </div>
-                <button type="button" onClick={onClearComparison}>모두 빼기</button>
-              </header>
-              <div className="seat-assistant-context-seats">
-                {comparisonSeats.map((seat) => (
-                  <button
-                    key={getComparisonSeatKey(seat)}
-                    type="button"
-                    aria-label={`${getContextSeatLabel(seat, comparisonSeats)} 참고 좌석에서 빼기`}
-                    onClick={() => onRemoveComparisonSeat?.(seat)}
-                  >
-                    <span>{getContextSeatLabel(seat, comparisonSeats)}</span>
-                    <b aria-hidden="true">×</b>
-                  </button>
-                ))}
+          <div className="seat-assistant-header">
+            <header className="seat-assistant-chat-header">
+              <div>
+                <p>AI 좌석 도우미</p>
+                <h2>무엇이 궁금해?</h2>
               </div>
-              <p>아래에 평소처럼 질문하면 이 좌석들을 함께 고려해서 답해요.</p>
-              {comparisonMessage ? <em>{comparisonMessage}</em> : null}
-            </section>
-          ) : null}
-
-          <div className="seat-assistant-messages" role="log" aria-live="polite">
-            {messages.map((message) => (
-              <article
-                className={`seat-assistant-message seat-assistant-message--${message.role}${
-                  message.id === "welcome" ? " seat-assistant-message--welcome" : ""
-                }`}
-                key={message.id}
+              <button
+                type="button"
+                aria-label="AI 좌석 도우미 닫기"
+                onClick={() => setIsOpen(false)}
               >
-                <p>{message.text}</p>
-              </article>
-            ))}
+                ×
+              </button>
+            </header>
 
-            {isLoading ? (
-              <article className="seat-assistant-message seat-assistant-message--assistant">
-                <div className="seat-assistant-typing" aria-label="답변 작성 중">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-              </article>
-            ) : null}
-            <div ref={messageEndRef} />
+            <div className="seat-assistant-mode" role="group" aria-label="AI 도우미 기능">
+              <button type="button" aria-pressed={mode === "seats"} onClick={() => setMode("seats")}>
+                좌석 질문
+              </button>
+              <button type="button" aria-pressed={mode === "performances"} onClick={() => setMode("performances")}>
+                공연 찾기
+              </button>
+            </div>
           </div>
+          {mode === "performances" ? (
+            <PerformanceSearchPanel onNavigate={() => setIsOpen(false)} />
+          ) : (
+            <>
+              {comparisonSeats.length ? (
+                <section className="seat-assistant-context" aria-label="질문에 참고할 좌석">
+                  <header>
+                    <div>
+                      <small>질문에 참고할 좌석</small>
+                      <strong>{comparisonSeats.length}개 선택됨</strong>
+                    </div>
+                    <button type="button" onClick={onClearComparison}>모두 빼기</button>
+                  </header>
+                  <div className="seat-assistant-context-seats">
+                    {comparisonSeats.map((seat) => (
+                      <button
+                        key={getComparisonSeatKey(seat)}
+                        type="button"
+                        aria-label={`${getContextSeatLabel(seat, comparisonSeats)} 참고 좌석에서 빼기`}
+                        onClick={() => onRemoveComparisonSeat?.(seat)}
+                      >
+                        <span>{getContextSeatLabel(seat, comparisonSeats)}</span>
+                        <b aria-hidden="true">×</b>
+                      </button>
+                    ))}
+                  </div>
+                  <p>아래에 평소처럼 질문하면 이 좌석들을 함께 고려해서 답해요.</p>
+                  {comparisonMessage ? <em>{comparisonMessage}</em> : null}
+                </section>
+              ) : null}
 
-          {error ? <div className="seat-assistant-error"><p>{error}</p></div> : null}
+              <div className="seat-assistant-messages" role="log" aria-live="polite">
+                {messages.map((message) => (
+                  <article
+                    className={`seat-assistant-message seat-assistant-message--${message.role}${
+                      message.id === "welcome" ? " seat-assistant-message--welcome" : ""
+                    }`}
+                    key={message.id}
+                  >
+                    <p>{message.text}</p>
+                    {message.externalEvidence?.length ? (
+                      <ul className="seat-assistant-external-evidence" aria-label="외부 후기 출처">
+                        {message.externalEvidence.map((evidence) => (
+                          <li key={evidence.url + "::" + evidence.seat}>
+                            <a href={evidence.url} target="_blank" rel="noreferrer">
+                              외부 후기 · {evidence.seat} · {evidence.title}
+                            </a>
+                            {!evidence.performanceMatches && <small>요청한 공연과 일치 여부 미확인</small>}
+                            {!message.text.includes(evidence.excerpt) && <blockquote>{evidence.excerpt}</blockquote>}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </article>
+                ))}
 
-          <form className="seat-assistant-composer" onSubmit={handleSubmit}>
-            <textarea
-              ref={composerRef}
-              value={input}
-              onChange={(event) => setInput(event.target.value)}
-              onKeyDown={handleInputKeyDown}
-              placeholder="예: 블루스퀘어 3층 4열 괜찮아?"
-              aria-label="좌석 질문"
-              rows={1}
-            />
-            <button type="submit" disabled={isLoading || !input.trim()}>보내기</button>
-          </form>
+                {isLoading ? (
+                  <article className="seat-assistant-message seat-assistant-message--assistant">
+                    <div className="seat-assistant-typing" aria-label="답변 작성 중">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  </article>
+                ) : null}
+                <div ref={messageEndRef} />
+              </div>
+
+              {error ? <div className="seat-assistant-error"><p>{error}</p></div> : null}
+
+              <form className="seat-assistant-composer" onSubmit={handleSubmit}>
+                <textarea
+                  ref={composerRef}
+                  value={input}
+                  onChange={(event) => setInput(event.target.value)}
+                  onKeyDown={handleInputKeyDown}
+                  placeholder="예: 블루스퀘어 3층 4열 괜찮아?"
+                  aria-label="좌석 질문"
+                  rows={1}
+                />
+                <button type="submit" disabled={isLoading || !input.trim()}>보내기</button>
+              </form>
+            </>
+          )}
         </section>
       ) : null}
     </>

@@ -8,5 +8,6 @@ import { RagModule } from 'src/rag/rag.module';
   imports: [DatabaseModule, RagModule],
   controllers: [SeatReviewsController],
   providers: [SeatReviewsService],
+  exports: [SeatReviewsService],
 })
 export class SeatReviewsModule {}

@@ -4,10 +4,13 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 concurrency:
-  group: production-lightsail
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'production-lightsail' }}
   cancel-in-progress: false
 
 permissions:
@@ -29,24 +32,19 @@ jobs:
             apps/nest-api/package-lock.json
             apps/web-react/package-lock.json
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: |
-            apps/fastapi-api/requirements.txt
-            apps/fastapi-api/requirements-dev.txt
-
       - name: Install dependencies
         run: |
           npm --prefix apps/nest-api ci
           npm --prefix apps/nest-api exec -- prisma generate --schema=apps/nest-api/prisma/schema.prisma
           npm --prefix apps/web-react ci
-          python -m pip install -r apps/fastapi-api/requirements-dev.txt
 
       - name: Test
-        run: npm test
+        run: |
+          npm test
+          bash -n deploy/configure-mcp-credentials.sh
+
+      - name: Test Agent and MCP HTTP integration
+        run: npm --prefix apps/nest-api run test:e2e -- --runInBand agent.e2e-spec.ts
 
       - name: Build applications
         run: npm run build
@@ -60,6 +58,7 @@ jobs:
           config --quiet
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -99,8 +98,6 @@ jobs:
             --exclude='node_modules/' \
             --exclude='dist/' \
             --exclude='coverage/' \
-            --exclude='.pytest_cache/' \
-            --exclude='pytest-cache-files-*/' \
             -e 'ssh -i ~/.ssh/lightsail -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=3' \
             ./ "$LIGHTSAIL_USER@$LIGHTSAIL_HOST:/opt/jungle-ai-board/"
 
@@ -108,7 +105,15 @@ jobs:
         env:
           LIGHTSAIL_HOST: ${{ secrets.LIGHTSAIL_HOST }}
           LIGHTSAIL_USER: ${{ secrets.LIGHTSAIL_USER }}
+          KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
         run: |
+          if [[ -n "$KOPIS_API_KEY" || -n "$EXA_API_KEY" ]]; then
+            printf '%s\n%s\n' "$KOPIS_API_KEY" "$EXA_API_KEY" |
+              ssh -i ~/.ssh/lightsail -o ConnectTimeout=15 \
+                -o ServerAliveInterval=30 -o ServerAliveCountMax=3 "$LIGHTSAIL_USER@$LIGHTSAIL_HOST" \
+                'cd /opt/jungle-ai-board && bash deploy/configure-mcp-credentials.sh'
+          fi
           ssh -i ~/.ssh/lightsail -o ConnectTimeout=15 \
             -o ServerAliveInterval=30 -o ServerAliveCountMax=3 "$LIGHTSAIL_USER@$LIGHTSAIL_HOST" <<'REMOTE'
             set -euo pipefail
@@ -192,4 +197,31 @@ jobs:
           if [[ -z "$expected_title_tag" || "$served_html" != *"$expected_title_tag"* ]]; then
             echo "Public deployment verification failed: the served web build is stale." >&2
             exit 1
+          fi
+
+      - name: Verify deployed MCP search
+        env:
+          LIGHTSAIL_DOMAIN: ${{ secrets.LIGHTSAIL_DOMAIN }}
+          VERIFY_KOPIS: ${{ secrets.KOPIS_API_KEY != '' }}
+          VERIFY_EXA: ${{ secrets.EXA_API_KEY != '' }}
+        run: |
+          set -euo pipefail
+          if [[ "$VERIFY_KOPIS" == true ]]; then
+            start_date="$(TZ=Asia/Seoul date +%F)"
+            end_date="$(TZ=Asia/Seoul date -d '6 days' +%F)"
+            jq -nc --arg start "$start_date" --arg end "$end_date" \
+              '{startDate:$start,endDate:$end,region:"11"}' |
+              curl --fail --silent --show-error --connect-timeout 5 --max-time 15 \
+                --json @- "https://$LIGHTSAIL_DOMAIN/api/agent/performance-search" |
+              jq -er 'if (.performances | type) == "array" then
+                "KOPIS live results on page 1: \((.performances | length))"
+                else error("Invalid KOPIS search response") end'
+          fi
+          if [[ "$VERIFY_EXA" == true ]]; then
+            jq -nc '{question:"샤롯데씨어터 1층 B구역 14열 22번 시야 어때?",theaterName:"샤롯데씨어터",useRag:false}' |
+              curl --fail --silent --show-error --connect-timeout 5 --max-time 15 \
+                --json @- "https://$LIGHTSAIL_DOMAIN/api/agent/seat-recommendations" |
+              jq -er 'if (.recommendation | type) == "string" then
+                "Seat review smoke test: \((.externalEvidence // []) | length) external, \((.evidenceReviews // []) | length) internal"
+                else error("Invalid seat recommendation response") end'
           fi

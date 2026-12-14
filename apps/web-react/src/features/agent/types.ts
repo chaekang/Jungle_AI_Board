@@ -41,10 +41,41 @@ export type SeatRecommendation = {
   reasons: string[]
   cautions: string[]
   evidenceReviews: EvidenceReview[]
+  externalEvidence?: ExternalEvidence[]
   filters: AgentFilters
   mcpStatus: string
   ragStatus: string
   ragAnswer?: string | null
+}
+
+export type ExternalEvidence = {
+  title: string
+  url: string
+  theaterName: string
+  seat: string
+  excerpt: string
+  performanceMatches: boolean
+}
+
+export type PerformanceSearchInput = {
+  startDate: string
+  endDate: string
+  region: string
+  title?: string
+  page?: number
+}
+
+export type PerformanceSearchResult = {
+  performances: {
+    id: string
+    title: string
+    theaterName: string
+    startDate: string
+    endDate: string
+    sourceUrl: string
+    reviewTarget: { theaterId: string; musicalId: string | null } | null
+  }[]
+  hasNext: boolean
 }
 
 export type AgentSeatCandidateInput = {

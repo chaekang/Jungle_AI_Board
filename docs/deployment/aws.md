@@ -1,14 +1,24 @@
 # AWS Deployment Checklist
 
-This project can be deployed as three services:
+This project can be deployed as two application services:
 
-- `nest-api`: public NestJS API for auth, reviews, admin, and RAG.
-- `fastapi-api`: seat recommendation and MCP helper API.
+- `nest-api`: public NestJS API for auth, reviews, admin, RAG, seat recommendations, and MCP metadata.
 - `web-react`: static React app served by Nginx.
 
 Use `docker-compose.aws.example.yml` only as a production-like local build/run
 example. In AWS, build each image into ECR and run them through ECS/Fargate or
 an equivalent container platform.
+
+## Lightsail Auto-Deployment
+
+The [Lightsail workflow](../../.github/workflows/deploy-lightsail.yml) tests and
+builds pull requests targeting `main`. Pushes to `main` also back up PostgreSQL,
+deploy the containers, and check the public HTTPS endpoints.
+
+Set `KOPIS_API_KEY` and `EXA_API_KEY` as secrets in the GitHub `production`
+environment to enable performance search and external seat reviews. The workflow
+syncs configured keys to the server’s `.env.production` and checks the relevant
+search endpoints after deployment.
 
 ## Required AWS Resources
 
@@ -16,7 +26,7 @@ an equivalent container platform.
 2. Secrets Manager or SSM Parameter Store for all values in `.env.aws.example`.
 3. Application Load Balancer with HTTPS listeners.
 4. Security groups:
-   - ALB can reach `web-react`, `nest-api`, and optionally `fastapi-api`.
+   - ALB can reach `web-react` and `nest-api`.
    - App tasks can reach RDS.
    - RDS is not public.
 5. Optional but recommended: AWS WAF rate limits on `/rag/questions`,
@@ -34,6 +44,7 @@ Important production values:
 - `GOOGLE_OAUTH_CLIENT_SECRET`: secret from Google Cloud Console.
 - `GOOGLE_OAUTH_REDIRECT_URI`: `https://<api-domain>/auth/google/callback`.
 - `OPENAI_API_KEY`: OpenAI API key for RAG.
+- `PUBLIC_NEST_API_URL`: the single public API URL used by the web build, including Agent and MCP requests.
 - `CORS_ORIGINS`: exact frontend origin allowlist.
 - `WEB_APP_ORIGIN`: exact frontend app origin.
 - `AUTH_COOKIE_SECURE=true`.
@@ -68,7 +79,12 @@ The local compose example exposes:
 
 - React: `http://localhost:8080`
 - Nest API: `http://localhost:3000`
-- FastAPI: `http://localhost:8000`
+
+All APIs run in NestJS. With the default Nginx configuration, `/api/agent` and
+`/api/mcp` route to the same backend as auth and review requests. Existing
+`/agent`, `/mcp`, and `/demo` proxy paths remain available. Set
+`PUBLIC_NEST_API_URL=http://localhost:3000` when testing the example locally;
+use the HTTPS API domain in AWS.
 
 ## Database Migration
 
@@ -107,8 +123,7 @@ Before production traffic:
 2. `npm --prefix apps/nest-api run build`
 3. `npm --prefix apps/web-react run test`
 4. `npm --prefix apps/web-react run build`
-5. `PYTHONPATH=apps/fastapi-api python -m pytest apps/fastapi-api/tests -p no:cacheprovider`
-6. `docker compose --env-file .env.aws -f docker-compose.aws.example.yml build`
+5. `docker compose --env-file .env.aws -f docker-compose.aws.example.yml build`
 
 Do not deploy with local database credentials, public RDS access, wildcard CORS,
 or missing HTTPS cookie settings.

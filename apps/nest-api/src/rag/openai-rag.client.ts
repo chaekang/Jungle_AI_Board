@@ -23,10 +23,11 @@ export class OpenAiRagClient {
     process.env.OPENAI_EMBEDDING_MODEL ?? 'text-embedding-3-small';
   private readonly chatModel = process.env.OPENAI_CHAT_MODEL ?? 'gpt-5.5';
 
-  async createEmbedding(input: string) {
+  async createEmbedding(input: string, signal?: AbortSignal) {
     this.assertApiKey();
 
     const response = await fetch('https://api.openai.com/v1/embeddings', {
+      ...(signal ? { signal } : {}),
       method: 'POST',
       headers: {
         Authorization: `Bearer ${this.apiKey}`,
@@ -53,14 +54,18 @@ export class OpenAiRagClient {
     return embedding;
   }
 
-  async createAnswer(input: {
-    question: string;
-    filters: RagQuestionFilters;
-    sources: RagSource[];
-  }) {
+  async createAnswer(
+    input: {
+      question: string;
+      filters: RagQuestionFilters;
+      sources: RagSource[];
+    },
+    signal?: AbortSignal,
+  ) {
     this.assertApiKey();
 
     const response = await fetch('https://api.openai.com/v1/responses', {
+      ...(signal ? { signal } : {}),
       method: 'POST',
       headers: {
         Authorization: `Bearer ${this.apiKey}`,

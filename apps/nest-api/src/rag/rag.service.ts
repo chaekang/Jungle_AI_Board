@@ -53,21 +53,28 @@ export class RagService {
     private readonly queryParser: RagQueryParser,
   ) {}
 
-  async ask(question: string, limit = 5): Promise<RagAnswer> {
-    const startedAt = Date.now();   // 시작 시간 기록
-    const normalizedQuestion = question.trim();   // 질문 trim
+  async ask(
+    question: string,
+    limit = 5,
+    signal?: AbortSignal,
+  ): Promise<RagAnswer> {
+    const startedAt = Date.now(); // 시작 시간 기록
+    const normalizedQuestion = question.trim(); // 질문 trim
 
     if (normalizedQuestion.length < 2) {
       throw new BadRequestException('question must be at least 2 characters');
     }
 
-    const filters = await this.queryParser.parse(normalizedQuestion);  // 질문 필터 추출
+    const filters = await this.queryParser.parse(normalizedQuestion); // 질문 필터 추출
+    signal?.throwIfAborted();
 
     if (!this.isSeatReviewQuestion(normalizedQuestion, filters)) {
       const result = {
         answer:
           '저는 좌석 후기 기준으로만 답할 수 있어요. 작품 줄거리, 원작, 작가 같은 일반 설명 대신 극장명, 층, 구역, 열, 시야, 음향, 좌석 편안함처럼 좌석 후기와 연결된 조건으로 물어봐 주세요.',
-        reasons: ['좌석 후기와 연결된 질문이 아니어서 일반 작품 설명은 답하지 않았습니다.'],
+        reasons: [
+          '좌석 후기와 연결된 질문이 아니어서 일반 작품 설명은 답하지 않았습니다.',
+        ],
         filters,
         sources: [],
       };
@@ -80,7 +87,9 @@ export class RagService {
       normalizedQuestion,
       filters,
       limit,
+      signal,
     );
+    signal?.throwIfAborted();
 
     // 관련 후기 source가 없으면 안전 답변 계산
     if (sources.length === 0) {
@@ -110,11 +119,15 @@ export class RagService {
     }
 
     // openai 답변 만듦
-    const answer = await this.openAi.createAnswer({
+    const input = {
       question: normalizedQuestion,
       filters,
       sources,
-    });
+    };
+    signal?.throwIfAborted();
+    const answer = signal
+      ? await this.openAi.createAnswer(input, signal)
+      : await this.openAi.createAnswer(input);
 
     const result = {
       answer,
@@ -122,14 +135,11 @@ export class RagService {
       filters,
       sources,
     };
-    await this.logQuery(normalizedQuestion, result, startedAt);  // 질문 로그를 남김
+    await this.logQuery(normalizedQuestion, result, startedAt); // 질문 로그를 남김
     return result;
   }
 
-  private isSeatReviewQuestion(
-    question: string,
-    filters: RagQuestionFilters,
-  ) {
+  private isSeatReviewQuestion(question: string, filters: RagQuestionFilters) {
     if (filters.intent !== 'general') {
       return true;
     }
@@ -254,7 +264,8 @@ export class RagService {
     }
 
     const floorSummaries = usableRows.map((row) => {
-      const minRow = row.min_row === row.max_row ? null : `${row.min_row}열부터 `;
+      const minRow =
+        row.min_row === row.max_row ? null : `${row.min_row}열부터 `;
       return `${row.seat_floor}은 ${minRow ?? ''}${row.max_row}열까지`;
     });
     const farthest = usableRows.reduce((current, row) => {
@@ -279,6 +290,7 @@ export class RagService {
     question: string,
     filters: RagQuestionFilters,
     limit: number,
+    signal?: AbortSignal,
   ) {
     const safeLimit = this.getSafeLimit(filters, limit);
     const exactSources = await this.searchDirectSources(
@@ -307,9 +319,11 @@ export class RagService {
     }
 
     if (await this.hasEmbeddings()) {
-      const queryEmbedding = await this.openAi.createEmbedding(
-        this.buildQueryText(question, filters),
-      );
+      signal?.throwIfAborted();
+      const queryText = this.buildQueryText(question, filters);
+      const queryEmbedding = signal
+        ? await this.openAi.createEmbedding(queryText, signal)
+        : await this.openAi.createEmbedding(queryText);
       sources = this.mergeSources(
         sources,
         await this.searchVectorSources(queryEmbedding, filters, safeLimit),
@@ -690,7 +704,7 @@ export class RagService {
       .create({
         data: {
           question,
-          filters: answer.filters as Prisma.InputJsonValue,
+          filters: answer.filters,
           sourceIds: answer.sources.map((source) => source.id),
           answerPreview: answer.answer.slice(0, 500),
           latencyMs: Date.now() - startedAt,
