@@ -11,9 +11,9 @@ an equivalent container platform.
 
 ## Lightsail Auto-Deployment
 
-Pushes to `main` run the [Lightsail workflow](../../.github/workflows/deploy-lightsail.yml).
-It tests and builds the app, backs up PostgreSQL, deploys the containers, and
-checks the public HTTPS endpoints.
+The [Lightsail workflow](../../.github/workflows/deploy-lightsail.yml) tests and
+builds pull requests targeting `main`. Pushes to `main` also back up PostgreSQL,
+deploy the containers, and check the public HTTPS endpoints.
 
 Set `KOPIS_API_KEY` and `EXA_API_KEY` as secrets in the GitHub `production`
 environment to enable performance search and external seat reviews. The workflow
