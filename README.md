@@ -28,9 +28,9 @@
 
 층·구역·열·방향별 후보를 분리하고 각 후보의 후기를 독립적으로 검색·점수화하도록 개선했습니다. 정확한 조건의 후기가 부족하면 인접 열과 같은 층 순서로 검색 범위를 넓히고, 추천 이유·주의사항·근거 후기를 함께 반환합니다.
 
-외부 공연 메타데이터와 좌석 배치 정보는 MCP 경로로 보강합니다. 작품 후기가 없거나 외부 조회가 실패할 때는 같은 극장의 다른 작품 후기를 참고했다는 한계를 함께 안내합니다.
+AI 패널의 **공연 찾기**에서 날짜와 지역으로 KOPIS의 뮤지컬 정보를 검색하고, 연결된 작품이나 공연장 후기를 열 수 있습니다. 사이트에 동일 좌석 후기가 없으면 Agent가 Exa MCP로 외부 관람 후기를 찾고, 좌석이 일치하는 후기의 원문 링크를 답변에 표시합니다. [API 키 설정](apps/nest-api/README.md#공연-검색과-외부-좌석-후기)
 
-1층과 3층 비교, 사이드 앞열과 중앙 뒷열 비교, 좌우 블록, 극사이드, OP석, 배역·배우 별칭, 인접 통로석 등 실제로 실패했던 17개 질문을 회귀 테스트로 관리합니다.
+1층과 3층 비교, 사이드 앞열과 중앙 뒷열 비교, 좌우 블록, 극사이드, OP석, 배역·배우 별칭, 인접 통로석 등 실제로 실패했던 질문을 회귀 테스트로 관리합니다.
 
 ### pgvector 기반 좌석 후기 RAG
 
@@ -58,25 +58,23 @@ SameSite·Secure Cookie, 허용 Origin 기반 CORS, Reverse Proxy 환경의 실�
 
 회원가입·로그인부터 후기 작성, 작성자별 수정·삭제 권한, 댓글, 태그 검색, 404·403 오류 형식까지 실제 DB를 사용하는 통합 E2E 시나리오로 관리합니다.
 
-### 멀티 서비스 컨테이너 실행 구조
+### NestJS로 통합한 API 실행 구조
 
-React·NestJS·FastAPI·PostgreSQL/pgvector를 하나의 Docker Compose로 실행합니다. PostgreSQL, NestJS, FastAPI, Web 순서로 의존성과 Health Check를 확인한 뒤 기동합니다.
+React·NestJS·PostgreSQL/pgvector를 하나의 Docker Compose로 실행합니다. 인증·후기·RAG·좌석 추천 Agent·MCP 처리를 모두 NestJS가 담당합니다. PostgreSQL, NestJS, Web 순서로 의존성과 Health Check를 확인한 뒤 기동합니다.
 
-Nginx가 React 정적 파일을 제공하고 요청 경로에 따라 내부 서비스로 전달합니다.
+Nginx가 React 정적 파일을 제공하고 API 요청을 NestJS로 전달합니다. 프론트엔드는 `VITE_API_BASE_URL` 하나로 모든 API에 접근하며, 기존 `/agent`, `/mcp`, `/demo` 경로도 NestJS로 연결됩니다.
 
 ```text
 브라우저
   └─ Nginx / React
-       ├─ /api   → NestJS
-       ├─ /agent → FastAPI Agent
-       ├─ /mcp   → FastAPI MCP
-       └─ /demo  → FastAPI Demo
+       ├─ /api   → NestJS (인증, 후기, RAG, Agent, MCP)
+       ├─ /agent → NestJS Agent
+       ├─ /mcp   → NestJS MCP
+       └─ /demo  → NestJS Demo
 
 NestJS
   └─ PostgreSQL + pgvector
 
-FastAPI
-  └─ NestJS 내부 API
 ```
 
 PostgreSQL은 호스트의 `127.0.0.1`에만 바인딩하고 API 컨테이너는 Docker 내부 네트워크에서 통신합니다. NestJS 기동 시 Prisma Migration을 자동으로 적용하며, 운영 Cookie·CORS·JWT·OAuth·OpenAI 설정은 환경변수로 분리했습니다.
@@ -87,18 +85,17 @@ PostgreSQL은 호스트의 `127.0.0.1`에만 바인딩하고 API 컨테이너는
 | --- | --- |
 | Web | React, TypeScript, Vite, Nginx |
 | API | NestJS, TypeScript, Prisma |
-| AI | FastAPI, Python, OpenAI API, RAG, MCP, Agent |
+| AI | NestJS, OpenAI API, RAG, MCP, Agent |
 | Database | PostgreSQL, pgvector |
 | Auth | JWT, HttpOnly Cookie, Google OAuth |
 | Deploy | Docker, Docker Compose, AWS |
-| Test | Jest, Supertest, Node Test, Pytest |
+| Test | Jest, Supertest, Node Test |
 
 ## 프로젝트 구조
 
 ```text
 apps/
-  nest-api/      인증, 후기, 댓글, 태그, 관리자, RAG API
-  fastapi-api/   좌석 추천 Agent, MCP, 외부 공연 메타데이터
+  nest-api/      인증, 후기, 댓글, 태그, 관리자, RAG, Agent, MCP API
   web-react/     후기 탐색, 좌석 배치도, 관리자 화면
 docs/            구현 단계, 개념 설명, 품질 평가, 배포 문서
 docker-compose.yml
@@ -121,8 +118,7 @@ npm run compose:down
 기본 실행 구성은 다음과 같습니다.
 
 - Web: `http://localhost:8080`
-- NestJS: Docker 내부 `nest-api:3000`, 외부에서는 `/api`로 접근
-- FastAPI: Docker 내부 `fastapi-api:8000`, 외부에서는 `/agent`, `/mcp`, `/demo`로 접근
+- NestJS: Docker 내부 `nest-api:3000`, 외부에서는 `/api`로 접근. Agent와 MCP도 `/api/agent`, `/api/mcp` 사용
 - PostgreSQL: Docker 내부 네트워크와 로컬 `127.0.0.1:5432`
 
 ## 로컬 개발
@@ -145,11 +141,6 @@ npm run db:up
 npm run nest:start
 npm run web:dev
 
-cd apps/fastapi-api
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload
 ```
 
 NestJS Migration을 실행할 때는 `DATABASE_URL`을 설정합니다.
@@ -184,17 +175,17 @@ AWS 배포 설정과 점검 항목은 [docs/deployment/aws.md](docs/deployment/a
 ```powershell
 npm --prefix apps/nest-api test -- --runInBand
 npm --prefix apps/web-react run test
-python -m pytest apps/fastapi-api/tests -p no:cacheprovider
 npm run build
 docker compose -f docker-compose.yml config
 docker compose -f docker-compose.yml build
 ```
 
-최근 로컬 검증에서 NestJS 19개 Test Suite·66개 테스트와 프론트 8개 스모크 테스트가 통과했습니다.
+`npm test`는 NestJS와 프론트 테스트를 함께 실행합니다. DB를 사용하는 통합 E2E 검증은 `npm run nest:test:e2e`로 별도 실행합니다.
 
 ## 참고 문서
 
 - [프로젝트 기획](docs/project_plan.md)
+- [NestJS 단일 백엔드와 API 경로](docs/nest-api-consolidation.md)
 - [구현 순서](docs/implementation_order.md)
 - [RAG 구현 문서](docs/step%201/009_rag.md)
 - [MCP 구현 문서](docs/step%201/010_mcp_integration.md)

@@ -4,7 +4,7 @@
 
 이 문서에서 코드를 추가하거나 예시 경로를 적을 때는 아래 규칙을 따른다.
 
-- RAG API와 실험 코드는 `apps/fastapi-api/app/routers`, `apps/fastapi-api/app/services`, `apps/fastapi-api/app/schemas`에 나눠 둔다.
+- RAG API와 실험 코드는 `apps/nest-api/src/rag`의 Controller, Service, DTO에 나눠 둔다.
 - Nest에서 RAG 호출을 감싸야 하면 `apps/nest-api/src/rag` 같은 도메인 폴더를 만든다.
 - React 공통 HTTP 요청 함수는 `apps/web-react/src/shared/api.ts`에 둔다.
 - React 화면, 컴포넌트, 스타일, 타입, 요청 코드는 기능 폴더 안에서 역할별로 나눈다.

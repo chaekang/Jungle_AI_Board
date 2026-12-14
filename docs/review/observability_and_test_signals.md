@@ -1,5 +1,7 @@
 # 관측성과 테스트 신호
 
+> 이 문서는 NestJS 통합 이전 구조를 기록한 학습 자료입니다. 현재 실행 구조와 코드 위치는 [NestJS 통합 문서](../nest-api-consolidation.md)를 기준으로 확인하세요.
+
 이 문서는 현재 구현된 request logging, 운영 신호, 테스트 명령을 정리한다.
 
 ## Request Logging

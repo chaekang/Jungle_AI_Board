@@ -4,17 +4,17 @@
 
 커튼콜 시트의 핵심 콘텐츠는 뮤지컬 관객이 남긴 실제 좌석 후기다. AI는 후기를 대신해 새로운 좌석 사실을 만들지 않고, 사용자가 후기를 찾고 비교하고 원문을 확인하는 과정을 보조한다. 기존 후기 CRUD, 검색·필터, 좌석도, 댓글·좋아요·신고·관리자 흐름은 각 단계의 회귀 기준으로 유지한다.
 
-이 로드맵은 현재 React/Vite Web, NestJS API, FastAPI Agent, PostgreSQL/pgvector 구조와 이미 정의된 Agent 응답 계약을 점진적으로 확장한다. 현재 좌석 메타데이터 연동은 내부 adapter/MCP 경로이며, 표준 MCP 서버를 구현했다고 표현하지 않는다.
+이 로드맵은 현재 React/Vite Web, NestJS API·Agent, PostgreSQL/pgvector 구조와 이미 정의된 Agent 응답 계약을 점진적으로 확장한다. 현재 좌석 메타데이터 연동은 내부 adapter/MCP 경로이며, 표준 MCP 서버를 구현했다고 표현하지 않는다.
 
 ## 조사 결과와 기준선
 
-- Frontend는 React/Vite, 서비스 API는 NestJS, Agent는 FastAPI로 분리되어 있다.
+- Frontend는 React/Vite이고, 서비스 API·RAG·Agent·MCP는 NestJS에서 함께 처리한다.
 - PostgreSQL/pgvector 후기 검색과 RAG가 있고, source가 없을 때 OpenAI 호출을 생략하는 안전 경로가 있다.
 - 후기는 극장·공연·좌석과 시야, 음향, 편안함, 배우 표정, 무대 전체 체감의 다섯 평가축을 가진다.
 - Agent 계약에는 `recommendation`, `reasons`, `cautions`, `evidenceReviews`, `filters`, `mcpStatus`, `ragStatus`, `ragAnswer`가 있지만 기존 좌석 도우미는 추천 문장 중심으로 표시했다.
 - 비교 요청은 일반 RAG를 생략할 수 있다. 따라서 UI에서 이를 실패로 숨기거나 일반 RAG 답변처럼 표현하지 않는다.
 - RAG query log에는 질문, 필터, source ID, 답변 미리보기, latency가 기록된다.
-- 기준선 검증은 NestJS 19 suites/66 tests, FastAPI 25 passed/1 skipped, Web 기존 테스트 전체 통과였다. 브라우저 E2E와 고정 평가 시나리오의 자동 pass/fail 체계는 아직 충분하지 않다.
+- 통합 이전의 기준선 검증은 NestJS 19 suites/66 tests, FastAPI 25 passed/1 skipped, Web 기존 테스트 전체 통과였다. 브라우저 E2E와 고정 평가 시나리오의 자동 pass/fail 체계는 아직 충분하지 않다.
 
 ## Phase 1 — Evidence-first Seat Decision Workspace (구현)
 
@@ -49,7 +49,7 @@ Phase 1은 새로운 DB schema나 학습 파이프라인을 추가하지 않는�
 
 ## Phase 3 — Request Trace, Replay and Browser E2E
 
-- Web → FastAPI → NestJS/RAG → 좌석 메타데이터 adapter에 request ID를 전파한다.
+- Web → NestJS Agent/RAG → 좌석 메타데이터 adapter에 request ID를 전파한다.
 - 입력 조건, 파싱된 filter, source ID, 도구 상태, fallback 이유, 단계별 latency, document/layout version을 하나의 trace로 연결한다.
 - 민감한 원문과 사용자 정보를 최소화·마스킹한 관리자용 추천 영수증을 제공한다.
 - replay는 seed/snapshot 기반 개발·테스트 환경에서만 허용한다.
