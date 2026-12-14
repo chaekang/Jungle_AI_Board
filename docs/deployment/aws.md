@@ -9,6 +9,17 @@ Use `docker-compose.aws.example.yml` only as a production-like local build/run
 example. In AWS, build each image into ECR and run them through ECS/Fargate or
 an equivalent container platform.
 
+## Lightsail Auto-Deployment
+
+Pushes to `main` run the [Lightsail workflow](../../.github/workflows/deploy-lightsail.yml).
+It tests and builds the app, backs up PostgreSQL, deploys the containers, and
+checks the public HTTPS endpoints.
+
+Set `KOPIS_API_KEY` and `EXA_API_KEY` as secrets in the GitHub `production`
+environment to enable performance search and external seat reviews. The workflow
+syncs configured keys to the server’s `.env.production` and checks the relevant
+search endpoints after deployment.
+
 ## Required AWS Resources
 
 1. RDS PostgreSQL 16 with `pgvector` enabled.
