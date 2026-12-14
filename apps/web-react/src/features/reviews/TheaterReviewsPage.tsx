@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { Link, useNavigate, useParams } from "react-router-dom"
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { getCurrentUser } from "../auth/api"
 import SeatAssistantPanel from "../agent/components/SeatAssistantPanel"
 import { toggleComparisonSeat as resolveComparisonSeatToggle } from "../agent/seat-comparison"
@@ -111,6 +111,15 @@ function getPerformanceDisplayTitle(performance: PerformanceOption) {
 export default function TheaterReviewsPage() {
   const navigate = useNavigate()
   const { theaterId } = useParams()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const linkedMusicalId = searchParams.get("musicalId") ?? ""
+  const musicalId = /^[1-9]\d*$/.test(linkedMusicalId) ? linkedMusicalId : ""
+  function clearLinkedMusical() {
+    if (!linkedMusicalId) return
+    const params = new URLSearchParams(searchParams)
+    params.delete("musicalId")
+    setSearchParams(params, { replace: true })
+  }
   const [currentUser, setCurrentUser] = useState<PublicUser | null>(null)
   const [theaters, setTheaters] = useState<TheaterOption[]>([])
   const [performances, setPerformances] = useState<PerformanceOption[]>([])
@@ -131,7 +140,15 @@ export default function TheaterReviewsPage() {
   const [sortKey, setSortKey] = useState<ReviewBoardSortKey>("latest")
   const [seatFilter, setSeatFilter] = useState<ReviewBoardSeatFilter>(initialSeatFilter)
   const [ratingFilters, setRatingFilters] = useState<RatingFilters>(initialRatingFilters)
-  const [reviewPage, setReviewPage] = useState(1)
+  const paginationKey = (theaterId ?? "") + ":" + musicalId
+  const [pagination, setPagination] = useState({ key: "", page: 1 })
+  const reviewPage = pagination.key === paginationKey ? pagination.page : 1
+  function setReviewPage(next: number | ((current: number) => number)) {
+    setPagination((current) => ({
+      key: paginationKey,
+      page: typeof next === "number" ? next : next(current.key === paginationKey ? current.page : 1),
+    }))
+  }
   const [viewMode, setViewMode] = useState<ViewMode>("board")
   const [selectedReview, setSelectedReview] = useState<PublicSeatReview | null>(null)
   const [reportingReview, setReportingReview] = useState<PublicSeatReview | null>(null)
@@ -144,8 +161,9 @@ export default function TheaterReviewsPage() {
   const selectedTheater = getTheaterById(theaters, theaterId)
   const theaterName = selectedTheater ? getCanonicalTheaterName(selectedTheater.name) : ""
   const selectedPerformanceId =
-    performanceFilter.theaterId === theaterId ? performanceFilter.performanceId : ""
+    !musicalId && performanceFilter.theaterId === theaterId ? performanceFilter.performanceId : ""
   const theaterPerformances = theaterId ? performances : []
+  const linkedMusicalTitle = theaterPerformances.find((performance) => performance.musicalId === musicalId)?.musicalTitle
   const canShowSeatMap = Boolean(theaterName && theaterSeatMapNames.has(theaterName))
   const effectiveViewMode: ViewMode = viewMode === "seatMap" && canShowSeatMap ? "seatMap" : "board"
 
@@ -168,9 +186,11 @@ export default function TheaterReviewsPage() {
             minSoundRating: parseRatingFilter(ratingFilters.sound),
             minComfortRating: parseRatingFilter(ratingFilters.comfort),
             minStageVisibilityRating: parseRatingFilter(ratingFilters.stageVisibility),
+            musicalId: musicalId || undefined,
           }
         : { page: reviewPage, limit: reviewPageLimit },
     [
+      musicalId,
       ratingFilters,
       reviewPage,
       searchText,
@@ -620,13 +640,16 @@ export default function TheaterReviewsPage() {
                 disabled={isLoadingPerformances}
                 onChange={(event) => {
                   setReviewPage(1)
+                  clearLinkedMusical()
                   setPerformanceFilter({
                     theaterId: theaterId ?? "",
                     performanceId: event.target.value,
                   })
                 }}
               >
-                <option value="">{isLoadingPerformances ? "불러오는 중" : "전체"}</option>
+                <option value="">
+                  {isLoadingPerformances ? "불러오는 중" : linkedMusicalTitle ? linkedMusicalTitle + " 전체 시즌" : "전체"}
+                </option>
                 {theaterPerformances.map((performance) => (
                   <option key={performance.id} value={performance.id}>
                     {getPerformanceDisplayTitle(performance)}
@@ -751,6 +774,7 @@ export default function TheaterReviewsPage() {
               type="button"
               onClick={() => {
                 setReviewPage(1)
+                clearLinkedMusical()
                 setPerformanceFilter({
                   theaterId: theaterId ?? "",
                   performanceId: "",
