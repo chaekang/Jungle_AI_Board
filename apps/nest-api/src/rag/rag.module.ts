@@ -17,6 +17,6 @@ import { RagService } from './rag.service';
     RagQueryParser,
     RagService,
   ],
-  exports: [RagService],
+  exports: [RagService, RagQuestionRateLimitGuard],
 })
 export class RagModule {}

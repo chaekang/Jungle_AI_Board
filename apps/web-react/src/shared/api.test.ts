@@ -1,4 +1,5 @@
 import { apiRequest } from "./api.ts"
+import { agentApiRequest } from "./agent-api.ts"
 
 type FetchCall = {
   url: string
@@ -37,5 +38,19 @@ assertEqual(calls[0].init.credentials, "include")
 assertDeepEqual(calls[0].init.headers, { "Content-Type": "application/json" })
 assertEqual(calls[1].url, "http://localhost:3000/auth/logout")
 assertEqual(calls[1].init.credentials, "include")
+
+await agentApiRequest("/agent/seat-recommendations", { method: "POST", body: JSON.stringify({ question: "좌석 추천해줘" }) })
+await agentApiRequest("/mcp/seat-layouts/test")
+assertEqual(calls[2].url, "http://localhost:3000/agent/seat-recommendations")
+assertEqual(calls[2].init.credentials, "include")
+assertEqual(calls[3].url, "http://localhost:3000/mcp/seat-layouts/test")
+
+globalThis.fetch = (() => Promise.resolve({ ok: false, json: () => Promise.resolve({ message: ["question must be longer than or equal to 2 characters"] }) } as Response)) as typeof fetch
+try {
+  await agentApiRequest("/agent/seat-recommendations")
+  throw new Error("Expected NestJS validation error")
+} catch (error) {
+  assertEqual((error as Error).message, "question must be longer than or equal to 2 characters")
+}
 
 console.log("shared api tests passed.")

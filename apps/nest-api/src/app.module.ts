@@ -9,6 +9,7 @@ import { MetadataModule } from './metadata/metadata.module';
 import { RagModule } from './rag/rag.module';
 import { SeatReviewsModule } from './seat-reviews/seat-reviews.module';
 import { TagsModule } from './tags/tags.module';
+import { AgentModule } from './agent/agent.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { TagsModule } from './tags/tags.module';
     CommentsModule,
     TagsModule,
     RagModule,
+    AgentModule,
   ],
 })
 export class AppModule {}

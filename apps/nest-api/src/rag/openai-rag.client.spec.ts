@@ -62,4 +62,27 @@ describe('OpenAiRagClient', () => {
       '조사 과정을 설명하지 말고 바로 결론',
     );
   });
+
+  it('passes cancellation to both OpenAI requests', async () => {
+    process.env.OPENAI_API_KEY = 'test-key';
+    const fetchMock = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({ data: [{ embedding: [1, 2] }] }),
+      } as Response)
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({ output_text: '답변' }),
+      } as Response);
+    const client = new OpenAiRagClient();
+    const controller = new AbortController();
+    await client.createEmbedding('질문', controller.signal);
+    await client.createAnswer(
+      { question: '좌석 시야', filters: { intent: 'view' }, sources: [source] },
+      controller.signal,
+    );
+    for (const call of fetchMock.mock.calls)
+      expect(call[1]?.signal).toBe(controller.signal);
+  });
 });

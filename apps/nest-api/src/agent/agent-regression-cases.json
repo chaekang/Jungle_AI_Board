@@ -1,0 +1,6340 @@
+[
+  {
+    "request": {
+      "question": "웃는남자 2열 사블통-1 시야 어때?",
+      "theaterName": "블루스퀘어 신한카드홀",
+      "musicalTitle": "웃는남자",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": false
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "블루스퀘어 신한카드홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "웃는남자"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": "웃는남자",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": "2",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": "웃는남자",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [
+            {
+              "id": "901",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "A",
+                "row": "1",
+                "number": "2"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 5,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사블통-1"
+                }
+              ],
+              "content": "1열 사블통-1은 통로에서 한 칸 들어간 자리라 표정은 가깝지만 각도는 조금 있습니다."
+            },
+            {
+              "id": "902",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "A",
+                "row": "3",
+                "number": "2"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사블통-1"
+                }
+              ],
+              "content": "3열 사블통-1도 사이드 각도는 있지만 통로석보다는 안쪽이라 무대 하단이 낫습니다."
+            },
+            {
+              "id": "903",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "A",
+                "row": "2",
+                "number": "1"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 5,
+                "stageVisibility": 3
+              },
+              "tags": [
+                {
+                  "name": "통로석"
+                }
+              ],
+              "content": "2열 사블 통로석은 배우는 가깝지만 완전 통로라 각도가 큽니다."
+            },
+            {
+              "id": "904",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "A",
+                "row": "1",
+                "number": "3"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 5,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사블통-2"
+                }
+              ],
+              "content": "1열 사블통-2는 통로에서 두 칸 들어간 자리라 사블통-1보다 안쪽입니다."
+            }
+          ],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "블루스퀘어 신한카드홀 2열 시야는 괜찮은 편이에요. 대신 무대 전체나 장면 전환을 따라가는 쪽은 괜찮게 볼 가능성이 큽니다.",
+      "officialSection": "A",
+      "descriptiveBlock": "side",
+      "direction": "사이드블록",
+      "reasons": [
+        "블루스퀘어 신한카드홀 후기를 우선 검색했습니다.",
+        "웃는남자 후기를 우선 검색했습니다.",
+        "view 조건을 평점과 태그 정렬에 반영했습니다.",
+        "공식 구역 A를 추천 범위로 사용할 수 있습니다.",
+        "근거 후기 2개를 함께 반환했습니다."
+      ],
+      "cautions": ["근거 후기가 적어 추천 확신도가 높지 않습니다."],
+      "evidenceReviews": [
+        {
+          "id": "901",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "웃는남자",
+          "seasonLabel": "2025",
+          "seat": "1층 A구역 1열 2번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 5,
+            "stageVisibility": 4
+          },
+          "tags": ["사블통-1"],
+          "content": "1열 사블통-1은 통로에서 한 칸 들어간 자리라 표정은 가깝지만 각도는 조금 있습니다."
+        },
+        {
+          "id": "902",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "웃는남자",
+          "seasonLabel": "2025",
+          "seat": "1층 A구역 3열 2번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 4
+          },
+          "tags": ["사블통-1"],
+          "content": "3열 사블통-1도 사이드 각도는 있지만 통로석보다는 안쪽이라 무대 하단이 낫습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "블루스퀘어 신한카드홀",
+        "musicalTitle": "웃는남자",
+        "seasonLabel": null,
+        "seatFloor": null,
+        "seatSection": null,
+        "seatRow": "2",
+        "seatNumber": null,
+        "side": "side",
+        "centerCore": false,
+        "aisleBlock": "side",
+        "aisleOffset": 1,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "세종문화회관 2층에서 난간 시야 방해 있는 게 몇열까지야?",
+      "theaterName": null,
+      "musicalTitle": null,
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "50",
+            "name": "세종문화회관 대극장"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": []
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": "2층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": "시야방해",
+          "hasObstruction": true,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [
+            {
+              "id": "101",
+              "theater": {
+                "name": "세종문화회관 대극장"
+              },
+              "musical": {
+                "title": "웃는 남자"
+              },
+              "performance": {
+                "seasonLabel": "2022"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "A",
+                "row": "1",
+                "number": "3"
+              },
+              "ratings": {
+                "view": 2,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 3,
+                "stageVisibility": 3
+              },
+              "tags": [
+                {
+                  "name": "시야방해"
+                }
+              ],
+              "content": "난간 때문에 시야방해가 있었습니다."
+            },
+            {
+              "id": "102",
+              "theater": {
+                "name": "세종문화회관 대극장"
+              },
+              "musical": {
+                "title": "웃는 남자"
+              },
+              "performance": {
+                "seasonLabel": "2022"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "D",
+                "row": "18",
+                "number": "9"
+              },
+              "ratings": {
+                "view": 3,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 3,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "시야방해"
+                }
+              ],
+              "content": "앞사람 영향으로 가리는 순간이 있었습니다."
+            },
+            {
+              "id": "103",
+              "theater": {
+                "name": "세종문화회관 대극장"
+              },
+              "musical": {
+                "title": "웃는 남자"
+              },
+              "performance": {
+                "seasonLabel": "2022"
+              },
+              "seat": {
+                "floor": "2층",
+                "section": "G",
+                "row": "19",
+                "number": "12"
+              },
+              "ratings": {
+                "view": 3,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 2,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "시야방해"
+                }
+              ],
+              "content": "난간 때문에 장면 일부가 가렸습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rag/questions",
+        "body": {
+          "question": "세종문화회관 2층에서 난간 시야 방해 있는 게 몇열까지야?",
+          "limit": 10
+        },
+        "result": {
+          "answer": "세종문화회관 대극장 2층 몇열 시야는 좋은 편이에요. 정확히 맞는 후기가 적어서 2층 전체 후기까지 넓혀 봤습니다."
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "세종문화회관 대극장 2층은 시야방해 태그가 19열까지 확인됩니다. 이건 2층 전체가 다 방해된다는 뜻이 아니라, 후기에서 난간이나 가림 같은 방해 요소가 기록된 좌석이 19열까지 있었다는 의미예요.",
+      "officialSection": "D",
+      "descriptiveBlock": "left",
+      "direction": "왼쪽블록",
+      "reasons": [
+        "세종문화회관 대극장 후기를 우선 검색했습니다.",
+        "view, lowObstruction 조건을 평점과 태그 정렬에 반영했습니다.",
+        "공식 구역 D를 추천 범위로 사용할 수 있습니다.",
+        "RAG 답변을 참고 근거로 보강했습니다.",
+        "근거 후기 3개를 함께 반환했습니다."
+      ],
+      "cautions": [
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "102",
+          "theaterName": "세종문화회관 대극장",
+          "musicalTitle": "웃는 남자",
+          "seasonLabel": "2022",
+          "seat": "1층 D구역 18열 9번",
+          "ratings": {
+            "view": 3,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 3,
+            "stageVisibility": 4
+          },
+          "tags": ["시야방해"],
+          "content": "앞사람 영향으로 가리는 순간이 있었습니다."
+        },
+        {
+          "id": "103",
+          "theaterName": "세종문화회관 대극장",
+          "musicalTitle": "웃는 남자",
+          "seasonLabel": "2022",
+          "seat": "2층 G구역 19열 12번",
+          "ratings": {
+            "view": 3,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 2,
+            "stageVisibility": 4
+          },
+          "tags": ["시야방해"],
+          "content": "난간 때문에 장면 일부가 가렸습니다."
+        },
+        {
+          "id": "101",
+          "theaterName": "세종문화회관 대극장",
+          "musicalTitle": "웃는 남자",
+          "seasonLabel": "2022",
+          "seat": "1층 A구역 1열 3번",
+          "ratings": {
+            "view": 2,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 3,
+            "stageVisibility": 3
+          },
+          "tags": ["시야방해"],
+          "content": "난간 때문에 시야방해가 있었습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "세종문화회관 대극장",
+        "musicalTitle": null,
+        "seasonLabel": null,
+        "seatFloor": "2층",
+        "seatSection": null,
+        "seatRow": null,
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view", "lowObstruction"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "ok",
+      "ragAnswer": "세종문화회관 대극장 2층 몇열 시야는 좋은 편이에요. 정확히 맞는 후기가 적어서 2층 전체 후기까지 넓혀 봤습니다."
+    }
+  },
+  {
+    "request": {
+      "question": "지앤하 보러 가는데 오피가 나을까? 가리는거 많다고 해서 걱정이네",
+      "theaterName": "광림아트센터 BBCH홀",
+      "musicalTitle": "지킬앤하이드",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "광림아트센터 BBCH홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "지킬앤하이드"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "광림아트센터 BBCH홀",
+          "musical": "지킬앤하이드",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": "OP",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": false,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "401",
+              "theater": {
+                "name": "광림아트센터 BBCH홀"
+              },
+              "musical": {
+                "title": "지킬앤하이드"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "OP",
+                "row": "OP",
+                "number": "8"
+              },
+              "ratings": {
+                "view": 2,
+                "sound": 4,
+                "comfort": 2,
+                "expression": 5,
+                "stageVisibility": 2
+              },
+              "tags": [
+                {
+                  "name": "시야방해"
+                }
+              ],
+              "content": "가까워서 표정은 잘 보이지만 무대 하단과 동선이 많이 가려져 자첫이면 추천하기 어렵습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "광림아트센터 BBCH홀",
+          "musical": "지킬앤하이드",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": false,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rag/questions",
+        "body": {
+          "question": "지앤하 보러 가는데 오피가 나을까? 가리는거 많다고 해서 걱정이네",
+          "limit": 10
+        },
+        "result": {
+          "answer": "E구역 중앙블록 위주로 보는 편이 좋습니다."
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "OP석은 이번 조건에서는 추천하기 어렵습니다. 가까워서 표정은 잘 보일 수 있지만, 가림이나 무대 하단/동선 누락 리스크가 커 보여요. 특히 지앤하처럼 무대 전체와 동선을 같이 봐야 하는 극이면 OP보다 일반 1층 중앙 쪽이 더 안전합니다.",
+      "officialSection": "OP",
+      "descriptiveBlock": null,
+      "direction": "근거 후기 중심",
+      "reasons": [
+        "광림아트센터 BBCH홀 후기를 우선 검색했습니다.",
+        "지킬앤하이드 후기를 우선 검색했습니다.",
+        "expression, stageVisibility, lowObstruction 조건을 평점과 태그 정렬에 반영했습니다.",
+        "공식 구역 OP를 추천 범위로 사용할 수 있습니다.",
+        "RAG 답변을 참고 근거로 보강했습니다.",
+        "근거 후기 1개를 함께 반환했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "401",
+          "theaterName": "광림아트센터 BBCH홀",
+          "musicalTitle": "지킬앤하이드",
+          "seasonLabel": "2025",
+          "seat": "1층 OP구역 OP열 8번",
+          "ratings": {
+            "view": 2,
+            "sound": 4,
+            "comfort": 2,
+            "expression": 5,
+            "stageVisibility": 2
+          },
+          "tags": ["시야방해"],
+          "content": "가까워서 표정은 잘 보이지만 무대 하단과 동선이 많이 가려져 자첫이면 추천하기 어렵습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "광림아트센터 BBCH홀",
+        "musicalTitle": "지킬앤하이드",
+        "seasonLabel": null,
+        "seatFloor": null,
+        "seatSection": null,
+        "seatRow": "OP",
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["expression", "stageVisibility", "lowObstruction"],
+        "budget": null
+      },
+      "mcpStatus": "fallback",
+      "ragStatus": "ok",
+      "ragAnswer": "E구역 중앙블록 위주로 보는 편이 좋습니다."
+    }
+  },
+  {
+    "request": {
+      "question": "블루스퀘어 2층 3열 시야 어때?",
+      "theaterName": null,
+      "musicalTitle": null,
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "블루스퀘어 신한카드홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "팬텀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": "2층",
+          "seatSection": null,
+          "seatRow": "3",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "20",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "지킬 앤 하이드"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "2층",
+                "section": "A",
+                "row": "3",
+                "number": "1"
+              },
+              "ratings": {
+                "view": 3,
+                "sound": 4,
+                "comfort": 5,
+                "expression": 3,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "무대 바닥과 대형은 보이지만 배우 얼굴은 오글이 필요했습니다."
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": "2층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [
+            {
+              "id": "21",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "지킬 앤 하이드"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "2층",
+                "section": "C",
+                "row": "2",
+                "number": "35"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 5,
+                "comfort": 3,
+                "expression": 3,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "전체 무대는 잘 들어오지만 표정은 오글이 필요했습니다."
+            },
+            {
+              "id": "22",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "지킬 앤 하이드"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "2층",
+                "section": "A",
+                "row": "3",
+                "number": "1"
+              },
+              "ratings": {
+                "view": 3,
+                "sound": 4,
+                "comfort": 5,
+                "expression": 3,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "무대 바닥과 대형은 보이지만 배우 얼굴은 오글이 필요했습니다."
+            },
+            {
+              "id": "23",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "지킬 앤 하이드"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "2층",
+                "section": "B",
+                "row": "4",
+                "number": "20"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 3,
+                "stageVisibility": 4
+              },
+              "tags": [],
+              "content": "시야는 무난했고 무대 전체를 따라가기 좋았습니다."
+            }
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rag/questions",
+        "body": {
+          "question": "블루스퀘어 2층 3열 시야 어때?",
+          "limit": 10
+        },
+        "result": {
+          "answer": "블루스퀘어 2층 3열 시야는 무난한 편이에요. 무대 전체는 따라가기 괜찮지만 표정은 오글이 있는 쪽이 안전합니다."
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "블루스퀘어 2층 3열 시야는 무난한 편이에요. 무대 전체는 따라가기 괜찮지만 표정은 오글이 있는 쪽이 안전합니다.",
+      "officialSection": "C",
+      "descriptiveBlock": "right",
+      "direction": "오른쪽블록",
+      "reasons": [
+        "블루스퀘어 신한카드홀 후기를 우선 검색했습니다.",
+        "view 조건을 평점과 태그 정렬에 반영했습니다.",
+        "공식 구역 C를 추천 범위로 사용할 수 있습니다.",
+        "RAG 답변을 참고 근거로 보강했습니다.",
+        "근거 후기 3개를 함께 반환했습니다."
+      ],
+      "cautions": [
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "21",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "지킬 앤 하이드",
+          "seasonLabel": "2025",
+          "seat": "2층 C구역 2열 35번",
+          "ratings": {
+            "view": 4,
+            "sound": 5,
+            "comfort": 3,
+            "expression": 3,
+            "stageVisibility": 5
+          },
+          "tags": ["사이드시야"],
+          "content": "전체 무대는 잘 들어오지만 표정은 오글이 필요했습니다."
+        },
+        {
+          "id": "23",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "지킬 앤 하이드",
+          "seasonLabel": "2025",
+          "seat": "2층 B구역 4열 20번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 3,
+            "stageVisibility": 4
+          },
+          "tags": [],
+          "content": "시야는 무난했고 무대 전체를 따라가기 좋았습니다."
+        },
+        {
+          "id": "22",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "지킬 앤 하이드",
+          "seasonLabel": "2025",
+          "seat": "2층 A구역 3열 1번",
+          "ratings": {
+            "view": 3,
+            "sound": 4,
+            "comfort": 5,
+            "expression": 3,
+            "stageVisibility": 4
+          },
+          "tags": ["사이드시야"],
+          "content": "무대 바닥과 대형은 보이지만 배우 얼굴은 오글이 필요했습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "블루스퀘어 신한카드홀",
+        "musicalTitle": null,
+        "seasonLabel": null,
+        "seatFloor": "2층",
+        "seatSection": null,
+        "seatRow": "3",
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "ok",
+      "ragAnswer": "블루스퀘어 2층 3열 시야는 무난한 편이에요. 무대 전체는 따라가기 괜찮지만 표정은 오글이 있는 쪽이 안전합니다."
+    }
+  },
+  {
+    "request": {
+      "question": "웃는남자 1층 중중블 8열 시야 어때?",
+      "theaterName": "블루스퀘어 신한카드홀",
+      "musicalTitle": "웃는남자",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 10,
+      "useRag": false
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "블루스퀘어 신한카드홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "웃는남자"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": "웃는남자",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "8",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "1",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "8",
+                "number": "1"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "중앙블록"
+                }
+              ],
+              "content": "8열 B구역 1번 후기입니다."
+            },
+            {
+              "id": "2",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "8",
+                "number": "2"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "중앙블록"
+                }
+              ],
+              "content": "8열 B구역 2번 후기입니다."
+            },
+            {
+              "id": "5",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "8",
+                "number": "5"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "중앙블록"
+                }
+              ],
+              "content": "8열 B구역 5번 후기입니다."
+            },
+            {
+              "id": "6",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "8",
+                "number": "6"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "중앙블록"
+                }
+              ],
+              "content": "8열 B구역 6번 후기입니다."
+            },
+            {
+              "id": "7",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "8",
+                "number": "7"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "중앙블록"
+                }
+              ],
+              "content": "8열 B구역 7번 후기입니다."
+            },
+            {
+              "id": "8",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "8",
+                "number": "8"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "중앙블록"
+                }
+              ],
+              "content": "8열 B구역 8번 후기입니다."
+            },
+            {
+              "id": "9",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "8",
+                "number": "9"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "중앙블록"
+                }
+              ],
+              "content": "8열 B구역 9번 후기입니다."
+            },
+            {
+              "id": "10",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "8",
+                "number": "10"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "중앙블록"
+                }
+              ],
+              "content": "8열 B구역 10번 후기입니다."
+            },
+            {
+              "id": "13",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "8",
+                "number": "13"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "중앙블록"
+                }
+              ],
+              "content": "8열 B구역 13번 후기입니다."
+            }
+          ],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "블루스퀘어 신한카드홀 1층 8열 시야는 좋은 편이에요. 대신 무대 전체나 장면 전환을 따라가는 쪽은 괜찮게 볼 가능성이 큽니다.",
+      "officialSection": "B",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "블루스퀘어 신한카드홀 후기를 우선 검색했습니다.",
+        "웃는남자 후기를 우선 검색했습니다.",
+        "view 조건을 평점과 태그 정렬에 반영했습니다.",
+        "공식 구역 B를 추천 범위로 사용할 수 있습니다.",
+        "근거 후기 6개를 함께 반환했습니다."
+      ],
+      "cautions": ["공연별 무대 연출에 따라 체감이 달라질 수 있습니다."],
+      "evidenceReviews": [
+        {
+          "id": "5",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "웃는남자",
+          "seasonLabel": "2025",
+          "seat": "1층 B구역 8열 5번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["중앙블록"],
+          "content": "8열 B구역 5번 후기입니다."
+        },
+        {
+          "id": "6",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "웃는남자",
+          "seasonLabel": "2025",
+          "seat": "1층 B구역 8열 6번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["중앙블록"],
+          "content": "8열 B구역 6번 후기입니다."
+        },
+        {
+          "id": "7",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "웃는남자",
+          "seasonLabel": "2025",
+          "seat": "1층 B구역 8열 7번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["중앙블록"],
+          "content": "8열 B구역 7번 후기입니다."
+        },
+        {
+          "id": "8",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "웃는남자",
+          "seasonLabel": "2025",
+          "seat": "1층 B구역 8열 8번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["중앙블록"],
+          "content": "8열 B구역 8번 후기입니다."
+        },
+        {
+          "id": "9",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "웃는남자",
+          "seasonLabel": "2025",
+          "seat": "1층 B구역 8열 9번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["중앙블록"],
+          "content": "8열 B구역 9번 후기입니다."
+        },
+        {
+          "id": "10",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "웃는남자",
+          "seasonLabel": "2025",
+          "seat": "1층 B구역 8열 10번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["중앙블록"],
+          "content": "8열 B구역 10번 후기입니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "블루스퀘어 신한카드홀",
+        "musicalTitle": "웃는남자",
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": null,
+        "seatRow": "8",
+        "seatNumber": null,
+        "side": "center",
+        "centerCore": true,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "지앤하 루시가 본진이고 자첫자막할텐데 뒷열이어도 중블이 나을까? 1층 우블 4열, 1층 중블 10열 중에서 고민중이야",
+      "theaterName": "두산아트센터 연강홀",
+      "musicalTitle": "랭보",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "두산아트센터 연강홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "랭보"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "4",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "301",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "C",
+                "row": "4",
+                "number": "10"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "10",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "302",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "E",
+                "row": "10",
+                "number": "20"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "둘 중에서는 '1층 중블 10열'을 추천합니다. 한 번만 볼 예정이고 루시를 중심으로 본다면, 앞열감보다 정면에서 전체 동선과 등장 장면을 놓치지 않는 쪽이 낫습니다. '1층 중블 10열'은 장점은 정면 시야라 무대 전체와 동선을 안정적으로 보기 좋습니다. 단점은 앞열보다 표정 집중감은 덜합니다. '1층 우블 4열'은 장점은 앞열감이 있고 배우 표정을 가까이 볼 수 있습니다. 단점은 한쪽으로 치우쳐 반대편 장면을 따라가기 불편할 수 있습니다.",
+      "officialSection": "E",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "1층 중블 10열의 후기 평가가 가장 높았습니다.",
+        "1층 우블 4열은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "1층 중블 10열은 정확히 맞는 후기 1개를 우선 반영했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "302",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 E구역 10열 20번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+        },
+        {
+          "id": "301",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 C구역 4열 10번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 4,
+            "stageVisibility": 4
+          },
+          "tags": ["사이드시야"],
+          "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "두산아트센터 연강홀",
+        "musicalTitle": "랭보",
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": null,
+        "seatRow": "10",
+        "seatNumber": null,
+        "side": "center",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["expression", "stageVisibility"],
+        "budget": null
+      },
+      "mcpStatus": "fallback",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "세종에서 지금 고민중인데, 2열 d블록, 1열 극싸 중에서 고민중이야. 세종은 무대가 양옆으로 너무 넓은데 어디를 가는게 좋을까?",
+      "theaterName": null,
+      "musicalTitle": null,
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "세종문화회관 대극장"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": []
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": "D",
+          "seatRow": "2",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "stageVisibility",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "471",
+              "theater": {
+                "name": "세종문화회관 대극장"
+              },
+              "musical": {
+                "title": "엘리자벳"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "D",
+                "row": "2",
+                "number": "7"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "D블록 2열은 가깝지만 극싸보다 무대 전체와 반대편 동선을 따라가기 좋았습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": "D",
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "stageVisibility",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": "1",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "stageVisibility",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "472",
+              "theater": {
+                "name": "세종문화회관 대극장"
+              },
+              "musical": {
+                "title": "엘리자벳"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "A",
+                "row": "1",
+                "number": "1"
+              },
+              "ratings": {
+                "view": 2,
+                "sound": 3,
+                "comfort": 3,
+                "expression": 5,
+                "stageVisibility": 2
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                },
+                {
+                  "name": "시야방해"
+                }
+              ],
+              "content": "1열 극싸는 표정은 매우 가깝지만 세종처럼 무대가 넓으면 반대편 동선이 많이 빠집니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "stageVisibility",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "둘 중에서는 '2열 D구역'을 추천합니다. 후기 점수와 좌석 위치를 같이 보면 이 후보 쪽의 균형이 더 좋습니다. '2열 D구역'은 장점은 앞열감이 있고 배우 표정을 가까이 볼 수 있습니다. 단점은 한쪽으로 치우쳐 반대편 장면을 따라가기 불편할 수 있습니다. '1열 극싸'는 장점은 가장 앞쪽이라 표정과 디테일을 아주 가까이 볼 수 있습니다. 단점은 무대가 넓은 극장에서는 반대편 동선과 전체 구도가 많이 빠질 수 있습니다.",
+      "officialSection": "D",
+      "descriptiveBlock": "left",
+      "direction": "왼쪽블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "2열 D구역의 후기 평가가 가장 높았습니다.",
+        "2열 D구역은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "1열 극싸은 정확히 맞는 후기 1개를 우선 반영했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "471",
+          "theaterName": "세종문화회관 대극장",
+          "musicalTitle": "엘리자벳",
+          "seasonLabel": "2025",
+          "seat": "1층 D구역 2열 7번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "D블록 2열은 가깝지만 극싸보다 무대 전체와 반대편 동선을 따라가기 좋았습니다."
+        },
+        {
+          "id": "472",
+          "theaterName": "세종문화회관 대극장",
+          "musicalTitle": "엘리자벳",
+          "seasonLabel": "2025",
+          "seat": "1층 A구역 1열 1번",
+          "ratings": {
+            "view": 2,
+            "sound": 3,
+            "comfort": 3,
+            "expression": 5,
+            "stageVisibility": 2
+          },
+          "tags": ["사이드시야", "시야방해"],
+          "content": "1열 극싸는 표정은 매우 가깝지만 세종처럼 무대가 넓으면 반대편 동선이 많이 빠집니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "세종문화회관 대극장",
+        "musicalTitle": null,
+        "seasonLabel": null,
+        "seatFloor": null,
+        "seatSection": "D",
+        "seatRow": "2",
+        "seatNumber": null,
+        "side": "left",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["stageVisibility"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "블퀘 1층 뒷열이 나을까, 3층 3열이 나을까?",
+      "theaterName": "블루스퀘어 신한카드홀",
+      "musicalTitle": "팬텀",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "블루스퀘어 신한카드홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "팬텀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": "팬텀",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "601",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "팬텀"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "18",
+                "number": "21"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 5,
+                "comfort": 4,
+                "expression": 3,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "1층 뒷열은 무대 전체가 안정적으로 보이고 음향도 꽉 차게 들립니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": "팬텀",
+          "seasonLabel": null,
+          "seatFloor": "3층",
+          "seatSection": null,
+          "seatRow": "3",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "602",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "팬텀"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "3층",
+                "section": "B",
+                "row": "3",
+                "number": "14"
+              },
+              "ratings": {
+                "view": 3,
+                "sound": 3,
+                "comfort": 3,
+                "expression": 2,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "멀리보임"
+                }
+              ],
+              "content": "3층 3열은 전체 구도는 보이지만 거리감이 있고 음향이 조금 멀게 느껴집니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": "팬텀",
+          "seasonLabel": null,
+          "seatFloor": "3층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [
+            {
+              "id": "602",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "팬텀"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "3층",
+                "section": "B",
+                "row": "3",
+                "number": "14"
+              },
+              "ratings": {
+                "view": 3,
+                "sound": 3,
+                "comfort": 3,
+                "expression": 2,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "멀리보임"
+                }
+              ],
+              "content": "3층 3열은 전체 구도는 보이지만 거리감이 있고 음향이 조금 멀게 느껴집니다."
+            }
+          ],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "둘 중에서는 '1층 뒷열'을 추천합니다. 시야는 무대 전체와 동선을 안정적으로 보기 좋은 편입니다. 자리는 앞열감은 덜하지만 한눈에 보기 편한 자리입니다. 음향은 소리가 객석 안에서 꽉 차게 들릴 가능성이 큽니다. '3층 3열'은 전체 구도는 보이지만 층이 높아 거리감이 더 있고 음향도 멀게 느껴질 수 있습니다.",
+      "officialSection": "B",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "1층 뒷열의 후기 평가가 가장 높았습니다.",
+        "1층 뒷열은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "3층 3열은 정확히 맞는 후기 1개를 우선 반영했습니다."
+      ],
+      "cautions": ["근거 후기가 적어 추천 확신도가 높지 않습니다."],
+      "evidenceReviews": [
+        {
+          "id": "601",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "팬텀",
+          "seasonLabel": "2025",
+          "seat": "1층 B구역 18열 21번",
+          "ratings": {
+            "view": 4,
+            "sound": 5,
+            "comfort": 4,
+            "expression": 3,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "1층 뒷열은 무대 전체가 안정적으로 보이고 음향도 꽉 차게 들립니다."
+        },
+        {
+          "id": "602",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "팬텀",
+          "seasonLabel": "2025",
+          "seat": "3층 B구역 3열 14번",
+          "ratings": {
+            "view": 3,
+            "sound": 3,
+            "comfort": 3,
+            "expression": 2,
+            "stageVisibility": 4
+          },
+          "tags": ["멀리보임"],
+          "content": "3층 3열은 전체 구도는 보이지만 거리감이 있고 음향이 조금 멀게 느껴집니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "블루스퀘어 신한카드홀",
+        "musicalTitle": "팬텀",
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": null,
+        "seatRow": null,
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "지앤하 자첫자막할건데, 2열 사블통이 나을까? 아니면 8열 중블이 나을까?",
+      "theaterName": "광림아트센터 BBCH홀",
+      "musicalTitle": "지킬앤하이드",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "광림아트센터 BBCH홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "지킬앤하이드"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "광림아트센터 BBCH홀",
+          "musical": "지킬앤하이드",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": "2",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "451",
+              "theater": {
+                "name": "광림아트센터 BBCH홀"
+              },
+              "musical": {
+                "title": "지킬앤하이드"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "C",
+                "row": "2",
+                "number": "1"
+              },
+              "ratings": {
+                "view": 3,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 5,
+                "stageVisibility": 2
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                },
+                {
+                  "name": "통로석"
+                }
+              ],
+              "content": "2열 사블통은 표정은 가까우나 사이드라 무대 하단과 반대편 동선이 덜 보였습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "광림아트센터 BBCH홀",
+          "musical": "지킬앤하이드",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "광림아트센터 BBCH홀",
+          "musical": "지킬앤하이드",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": "8",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "452",
+              "theater": {
+                "name": "광림아트센터 BBCH홀"
+              },
+              "musical": {
+                "title": "지킬앤하이드"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "E",
+                "row": "8",
+                "number": "18"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 5,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "8열 중블은 무대 전체와 동선을 정면에서 보기 좋고 음향도 안정적이었습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "광림아트센터 BBCH홀",
+          "musical": "지킬앤하이드",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "둘 중에서는 '8열 중블'을 추천합니다. 한 번만 볼 예정이면 앞열감보다 정면에서 무대 전체와 동선을 안정적으로 보는 쪽이 낫습니다. '8열 중블'은 장점은 정면 시야라 무대 전체와 동선을 안정적으로 보기 좋습니다. 단점은 앞열보다 표정 집중감은 덜합니다. '2열 사블통'은 장점은 앞열이라 표정이 가깝고 통로석이면 드나들기 편합니다. 단점은 사이드라 반대편 동선이나 무대 하단이 일부 빠질 수 있습니다.",
+      "officialSection": "E",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "8열 중블의 후기 평가가 가장 높았습니다.",
+        "2열 사블통은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "8열 중블은 정확히 맞는 후기 1개를 우선 반영했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "452",
+          "theaterName": "광림아트센터 BBCH홀",
+          "musicalTitle": "지킬앤하이드",
+          "seasonLabel": "2025",
+          "seat": "1층 E구역 8열 18번",
+          "ratings": {
+            "view": 5,
+            "sound": 5,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "8열 중블은 무대 전체와 동선을 정면에서 보기 좋고 음향도 안정적이었습니다."
+        },
+        {
+          "id": "451",
+          "theaterName": "광림아트센터 BBCH홀",
+          "musicalTitle": "지킬앤하이드",
+          "seasonLabel": "2025",
+          "seat": "1층 C구역 2열 1번",
+          "ratings": {
+            "view": 3,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 5,
+            "stageVisibility": 2
+          },
+          "tags": ["사이드시야", "통로석"],
+          "content": "2열 사블통은 표정은 가까우나 사이드라 무대 하단과 반대편 동선이 덜 보였습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "광림아트센터 BBCH홀",
+        "musicalTitle": "지킬앤하이드",
+        "seasonLabel": null,
+        "seatFloor": null,
+        "seatSection": null,
+        "seatRow": "8",
+        "seatNumber": null,
+        "side": "center",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "fallback",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "랭보 들라에 보려면 우블이 나아, 왼블이 나아?",
+      "theaterName": "TOM 1관",
+      "musicalTitle": "랭보",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "TOM 1관"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "랭보"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "TOM 1관",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "501",
+              "theater": {
+                "name": "TOM 1관"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "D",
+                "row": "6",
+                "number": "12"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 5,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "들라에 동선과 표정을 보기 좋고 왼쪽 블록 만족도가 높았습니다."
+            },
+            {
+              "id": "502",
+              "theater": {
+                "name": "TOM 1관"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "C",
+                "row": "6",
+                "number": "18"
+              },
+              "ratings": {
+                "view": 3,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 3,
+                "stageVisibility": 3
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "우블은 일부 장면에서 시선이 치우친다는 후기가 있었습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "TOM 1관",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "501",
+              "theater": {
+                "name": "TOM 1관"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "D",
+                "row": "6",
+                "number": "12"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 5,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "들라에 동선과 표정을 보기 좋고 왼쪽 블록 만족도가 높았습니다."
+            },
+            {
+              "id": "502",
+              "theater": {
+                "name": "TOM 1관"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "C",
+                "row": "6",
+                "number": "18"
+              },
+              "ratings": {
+                "view": 3,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 3,
+                "stageVisibility": 3
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "우블은 일부 장면에서 시선이 치우친다는 후기가 있었습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "둘 중에서는 '우블'을 추천합니다. 양쪽 블록 후기를 따로 비교하면 이쪽이 시야와 동선 면에서 더 안정적입니다. '우블'은 장점은 특정 동선이나 배우를 가까운 각도로 볼 수 있습니다. 단점은 한쪽으로 치우쳐 반대편 장면을 따라가기 불편할 수 있습니다. '왼블'은 장점은 특정 동선이나 배우를 가까운 각도로 볼 수 있습니다. 단점은 한쪽으로 치우쳐 반대편 장면을 따라가기 불편할 수 있습니다.",
+      "officialSection": "D",
+      "descriptiveBlock": "right",
+      "direction": "오른쪽블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "우블의 후기 평가가 가장 높았습니다.",
+        "왼블은 정확히 맞는 후기 2개를 우선 반영했습니다.",
+        "우블은 정확히 맞는 후기 2개를 우선 반영했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "501",
+          "theaterName": "TOM 1관",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 D구역 6열 12번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 5,
+            "stageVisibility": 4
+          },
+          "tags": ["시야좋음"],
+          "content": "들라에 동선과 표정을 보기 좋고 왼쪽 블록 만족도가 높았습니다."
+        },
+        {
+          "id": "502",
+          "theaterName": "TOM 1관",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 C구역 6열 18번",
+          "ratings": {
+            "view": 3,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 3,
+            "stageVisibility": 3
+          },
+          "tags": ["사이드시야"],
+          "content": "우블은 일부 장면에서 시선이 치우친다는 후기가 있었습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "TOM 1관",
+        "musicalTitle": "랭보",
+        "seasonLabel": null,
+        "seatFloor": null,
+        "seatSection": null,
+        "seatRow": null,
+        "seatNumber": null,
+        "side": "right",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "선택한 좌석을 비교해줘",
+      "theaterName": "세종문화회관 대극장",
+      "musicalTitle": "웃는 남자",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [
+        {
+          "floor": "1층",
+          "section": null,
+          "row": "1",
+          "seatNumber": "8",
+          "musicalTitle": null,
+          "seasonLabel": null
+        },
+        {
+          "floor": "1층",
+          "section": null,
+          "row": "1",
+          "seatNumber": "9",
+          "musicalTitle": null,
+          "seasonLabel": null
+        }
+      ],
+      "budget": null,
+      "limit": 5,
+      "useRag": false
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "50",
+            "name": "세종문화회관 대극장"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "20",
+            "title": "웃는 남자"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": "웃는 남자",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "1",
+          "seatNumber": "8",
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "error": "review service unavailable"
+      }
+    ],
+    "error": "review service unavailable"
+  },
+  {
+    "request": {
+      "question": "두 공연의 캐스팅과 배역까지 고려하면 어디가 좋아?",
+      "theaterName": "블루스퀘어 신한카드홀",
+      "musicalTitle": null,
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [
+        {
+          "floor": "1층",
+          "section": "B",
+          "row": "8",
+          "seatNumber": "12",
+          "musicalTitle": "웃는 남자",
+          "seasonLabel": "2026"
+        },
+        {
+          "floor": "2층",
+          "section": "C",
+          "row": "3",
+          "seatNumber": "10",
+          "musicalTitle": "팬텀",
+          "seasonLabel": "2025"
+        }
+      ],
+      "budget": null,
+      "limit": 5,
+      "useRag": false
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "블루스퀘어 신한카드홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "20",
+            "title": "웃는 남자"
+          },
+          {
+            "id": "21",
+            "title": "팬텀"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "recommendation": "선택한 좌석은 같은 극장이지만 서로 다른 공연의 좌석이에요. 이 비교에서는 캐스팅이나 배역 정보를 찾지 못했습니다. 좌석 자체의 시야, 음향, 편안함을 기준으로 물어보시면 공연이 달라도 비교해 드릴게요.",
+      "officialSection": null,
+      "descriptiveBlock": null,
+      "direction": "근거 후기 중심",
+      "reasons": [],
+      "cautions": [],
+      "evidenceReviews": [],
+      "filters": {
+        "theaterName": "블루스퀘어 신한카드홀",
+        "musicalTitle": null,
+        "seasonLabel": null,
+        "seatFloor": null,
+        "seatSection": null,
+        "seatRow": null,
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["expression"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "둘 중 시야와 음향이 더 좋은 좌석은 어디야?",
+      "theaterName": "블루스퀘어 신한카드홀",
+      "musicalTitle": null,
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [
+        {
+          "floor": "1층",
+          "section": "B",
+          "row": "8",
+          "seatNumber": "12",
+          "musicalTitle": "웃는 남자",
+          "seasonLabel": "2026"
+        },
+        {
+          "floor": "2층",
+          "section": "C",
+          "row": "3",
+          "seatNumber": "10",
+          "musicalTitle": "팬텀",
+          "seasonLabel": "2025"
+        },
+        {
+          "floor": "1층",
+          "section": "E",
+          "row": "6",
+          "seatNumber": "36",
+          "musicalTitle": "레미제라블",
+          "seasonLabel": "2025"
+        }
+      ],
+      "budget": null,
+      "limit": 5,
+      "useRag": false
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "블루스퀘어 신한카드홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "20",
+            "title": "웃는 남자"
+          },
+          {
+            "id": "21",
+            "title": "팬텀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": "웃는 남자",
+          "seasonLabel": "2026",
+          "seatFloor": "1층",
+          "seatSection": "B",
+          "seatRow": "8",
+          "seatNumber": "12",
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "웃는 남자-12",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는 남자"
+              },
+              "performance": {
+                "seasonLabel": "2026"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "8",
+                "number": "12"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 5,
+                "comfort": 4,
+                "expression": 3,
+                "stageVisibility": 5
+              },
+              "tags": [],
+              "content": "선택한 좌석의 실제 관람 후기입니다."
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": "팬텀",
+          "seasonLabel": "2025",
+          "seatFloor": "2층",
+          "seatSection": "C",
+          "seatRow": "3",
+          "seatNumber": "10",
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "팬텀-10",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "팬텀"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "2층",
+                "section": "C",
+                "row": "3",
+                "number": "10"
+              },
+              "ratings": {
+                "view": 3,
+                "sound": 3,
+                "comfort": 4,
+                "expression": 3,
+                "stageVisibility": 3
+              },
+              "tags": [],
+              "content": "선택한 좌석의 실제 관람 후기입니다."
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": "레미제라블",
+          "seasonLabel": "2025",
+          "seatFloor": "1층",
+          "seatSection": "E",
+          "seatRow": "6",
+          "seatNumber": "36",
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "레미제라블-36",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "레미제라블"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "E",
+                "row": "6",
+                "number": "36"
+              },
+              "ratings": {
+                "view": 3,
+                "sound": 3,
+                "comfort": 4,
+                "expression": 3,
+                "stageVisibility": 3
+              },
+              "tags": [],
+              "content": "선택한 좌석의 실제 관람 후기입니다."
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "선택한 좌석 중에서는 '1층 B구역 8열 12번'을 추천합니다. 후기 점수와 좌석 위치를 같이 보면 이 후보 쪽의 균형이 더 좋습니다. '1층 B구역 8열 12번'은 장점은 정면 시야라 무대 전체와 동선을 안정적으로 보기 좋습니다. 단점은 앞열보다 표정 집중감은 덜합니다. '2층 C구역 3열 10번'은 장점은 앞열감이 있고 배우 표정을 가까이 볼 수 있습니다. 단점은 한쪽으로 치우쳐 반대편 장면을 따라가기 불편할 수 있습니다. '1층 E구역 6열 36번'은 장점은 정면 시야라 무대 전체와 동선을 안정적으로 보기 좋습니다. 단점은 좌석에 따라 가격 대비 가까움은 덜할 수 있습니다.",
+      "officialSection": "B",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "후보 좌석 3개를 각각 검색해서 비교했습니다.",
+        "1층 B구역 8열 12번의 후기 평가가 가장 높았습니다.",
+        "1층 B구역 8열 12번은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "2층 C구역 3열 10번은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "1층 E구역 6열 36번은 정확히 맞는 후기 1개를 우선 반영했습니다."
+      ],
+      "cautions": ["공연별 무대 연출에 따라 체감이 달라질 수 있습니다."],
+      "evidenceReviews": [
+        {
+          "id": "웃는 남자-12",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "웃는 남자",
+          "seasonLabel": "2026",
+          "seat": "1층 B구역 8열 12번",
+          "ratings": {
+            "view": 5,
+            "sound": 5,
+            "comfort": 4,
+            "expression": 3,
+            "stageVisibility": 5
+          },
+          "tags": [],
+          "content": "선택한 좌석의 실제 관람 후기입니다."
+        },
+        {
+          "id": "레미제라블-36",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "레미제라블",
+          "seasonLabel": "2025",
+          "seat": "1층 E구역 6열 36번",
+          "ratings": {
+            "view": 3,
+            "sound": 3,
+            "comfort": 4,
+            "expression": 3,
+            "stageVisibility": 3
+          },
+          "tags": [],
+          "content": "선택한 좌석의 실제 관람 후기입니다."
+        },
+        {
+          "id": "팬텀-10",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "팬텀",
+          "seasonLabel": "2025",
+          "seat": "2층 C구역 3열 10번",
+          "ratings": {
+            "view": 3,
+            "sound": 3,
+            "comfort": 4,
+            "expression": 3,
+            "stageVisibility": 3
+          },
+          "tags": [],
+          "content": "선택한 좌석의 실제 관람 후기입니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "블루스퀘어 신한카드홀",
+        "musicalTitle": "웃는 남자",
+        "seasonLabel": "2026",
+        "seatFloor": "1층",
+        "seatSection": "B",
+        "seatRow": "8",
+        "seatNumber": "12",
+        "side": "center",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view", "sound"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "웃는남자 배우 표정 잘 보이는 자리 추천해줘",
+      "theaterName": "블루스퀘어 신한카드홀",
+      "musicalTitle": "웃는남자",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 1,
+      "useRag": false
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "블루스퀘어 신한카드홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "웃는남자"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": "웃는남자",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "far",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "3층",
+                "section": "B",
+                "row": "9",
+                "number": "15"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 5,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "하느님석"
+                }
+              ],
+              "content": "창조주 시점이라 전체 무대는 들어오지만 배우 표정은 거의 안 보였습니다."
+            },
+            {
+              "id": "near",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "웃는남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "B",
+                "row": "8",
+                "number": "9"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "표정잘보임"
+                }
+              ],
+              "content": "배우 표정 보기에는 무난하고 오글 없이도 디테일을 따라가기 좋았습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "B구역 중앙블록 위주로 보는 편이 좋습니다.",
+      "officialSection": "B",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "블루스퀘어 신한카드홀 후기를 우선 검색했습니다.",
+        "웃는남자 후기를 우선 검색했습니다.",
+        "expression 조건을 평점과 태그 정렬에 반영했습니다.",
+        "공식 구역 B를 추천 범위로 사용할 수 있습니다.",
+        "근거 후기 1개를 함께 반환했습니다."
+      ],
+      "cautions": ["근거 후기가 적어 추천 확신도가 높지 않습니다."],
+      "evidenceReviews": [
+        {
+          "id": "near",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "웃는남자",
+          "seasonLabel": "2025",
+          "seat": "1층 B구역 8열 9번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 4
+          },
+          "tags": ["표정잘보임"],
+          "content": "배우 표정 보기에는 무난하고 오글 없이도 디테일을 따라가기 좋았습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "블루스퀘어 신한카드홀",
+        "musicalTitle": "웃는남자",
+        "seasonLabel": null,
+        "seatFloor": null,
+        "seatSection": null,
+        "seatRow": null,
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["expression"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "1층 B구역 8열 12번, 1층 B구역 8열 13번 중에서 실제 후기만 근거로 비교해줘",
+      "theaterName": "세종문화회관 대극장",
+      "musicalTitle": "웃는 남자",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": false
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "50",
+            "name": "세종문화회관 대극장"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "20",
+            "title": "웃는 남자"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": "웃는 남자",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": "B",
+          "seatRow": "8",
+          "seatNumber": "12",
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": "웃는 남자",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": "B",
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": "웃는 남자",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": "B",
+          "seatRow": "8",
+          "seatNumber": "13",
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": "웃는 남자",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": "B",
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": []
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "'1층 B구역 8열 12번', '1층 B구역 8열 13번'의 동일 좌석 후기가 없어 아직 우열을 판단할 후기가 부족합니다. 인접 좌석이나 같은 구역 후기는 별도 참고 자료로 볼 수 있지만, 그 후기만으로 선택한 좌석의 장단점을 만들지는 않았습니다.",
+      "officialSection": null,
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "동일 좌석 후기가 없는 후보는 점수만으로 우열을 정하지 않았습니다.",
+        "1층 B구역 8열 12번은 참고할 후기 자체가 없습니다.",
+        "1층 B구역 8열 13번은 참고할 후기 자체가 없습니다."
+      ],
+      "cautions": [
+        "1층 B구역 8열 12번, 1층 B구역 8열 13번의 동일 좌석 후기가 없어 비교를 보류했습니다.",
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "공식 구역이 없거나 부족해 설명용 블록으로만 안내합니다."
+      ],
+      "evidenceReviews": [],
+      "filters": {
+        "theaterName": "세종문화회관 대극장",
+        "musicalTitle": "웃는 남자",
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": "B",
+        "seatRow": "8",
+        "seatNumber": "12",
+        "side": "center",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "시카고 2층 중앙 시야 어때?",
+      "theaterName": null,
+      "musicalTitle": null,
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "디큐브 링크아트센터"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": []
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "디큐브 링크아트센터",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": "2층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "external-1",
+              "theater": {
+                "name": "디큐브 링크아트센터"
+              },
+              "musical": {
+                "title": "팬텀"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "2층",
+                "section": "B",
+                "row": "5",
+                "number": "12"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중앙이라 무대 전체가 안정적으로 보이고 음향도 무난했습니다."
+            }
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "시카고에 대한 좌석 후기는 아직 없어, 현재 공연 중인 공연장을 찾지 못해 가장 최근 공연장인 디큐브 링크아트센터의 같은 극장의 다른 뮤지컬 후기를 참고해서 말할게요. 디큐브 링크아트센터 2층 시야는 좋은 편이에요. 대신 무대 전체나 장면 전환을 따라가는 쪽은 괜찮게 볼 가능성이 큽니다.",
+      "officialSection": "B",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "시카고은 외부 공연 메타데이터로 가장 최근 공연장인 디큐브 링크아트센터 공연장 정보를 확인했습니다.",
+        "디큐브 링크아트센터 후기를 우선 검색했습니다.",
+        "view 조건을 평점과 태그 정렬에 반영했습니다.",
+        "공식 구역 B를 추천 범위로 사용할 수 있습니다.",
+        "근거 후기 1개를 함께 반환했습니다."
+      ],
+      "cautions": ["근거 후기가 적어 추천 확신도가 높지 않습니다."],
+      "evidenceReviews": [
+        {
+          "id": "external-1",
+          "theaterName": "디큐브 링크아트센터",
+          "musicalTitle": "팬텀",
+          "seasonLabel": "2025",
+          "seat": "2층 B구역 5열 12번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "중앙이라 무대 전체가 안정적으로 보이고 음향도 무난했습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "디큐브 링크아트센터",
+        "musicalTitle": "시카고",
+        "seasonLabel": null,
+        "seatFloor": "2층",
+        "seatSection": null,
+        "seatRow": null,
+        "seatNumber": null,
+        "side": "center",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "fallback",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "웃남 데아보러 가는데 어떤 자리가 좋을까?",
+      "theaterName": "세종문화회관 대극장",
+      "musicalTitle": "웃는 남자",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "세종문화회관 대극장"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "웃는 남자"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": "웃는 남자",
+          "seasonLabel": null,
+          "seatFloor": null,
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "701",
+              "theater": {
+                "name": "세종문화회관 대극장"
+              },
+              "musical": {
+                "title": "웃는 남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "D",
+                "row": "6",
+                "number": "8"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 5,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "데아 동선이 왼쪽에 자주 붙어서 D구역 왼블은 표정과 동선 보기 좋았습니다."
+            },
+            {
+              "id": "702",
+              "theater": {
+                "name": "세종문화회관 대극장"
+              },
+              "musical": {
+                "title": "웃는 남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "E",
+                "row": "8",
+                "number": "18"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 3,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중앙이라 전체 시야는 좋지만 데아 동선 체감은 왼블보다 덜했습니다."
+            },
+            {
+              "id": "703",
+              "theater": {
+                "name": "세종문화회관 대극장"
+              },
+              "musical": {
+                "title": "웃는 남자"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "F",
+                "row": "1",
+                "number": "28"
+              },
+              "ratings": {
+                "view": 2,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 4,
+                "stageVisibility": 2
+              },
+              "tags": [
+                {
+                  "name": "시야방해"
+                },
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "우블 앞쪽은 난간과 스피커 가림 때문에 데아가 오른쪽에 와도 놓치는 장면이 있었습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rag/questions",
+        "body": {
+          "question": "웃남 데아보러 가는데 어떤 자리가 좋을까?",
+          "limit": 10
+        },
+        "result": {
+          "answer": "E구역 중앙블록 위주로 보는 편이 좋습니다."
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "데아 기준이면 D구역 왼쪽블록 쪽을 먼저 보세요. 근거 후기에서 데아 동선이 왼쪽에 자주 붙거나 표정 보기 좋다는 언급이 있어, 전체 중앙값보다 배역 동선을 우선해 잡는 편이 낫습니다. 다만 1층 F구역 1열 28번은 시야방해나 가림 언급이 있어 같은 방향 매물이어도 피하는 편이 좋습니다.",
+      "officialSection": "D",
+      "descriptiveBlock": "left",
+      "direction": "왼쪽블록",
+      "reasons": [
+        "세종문화회관 대극장 후기를 우선 검색했습니다.",
+        "웃는 남자 후기를 우선 검색했습니다.",
+        "expression, stageVisibility 조건을 평점과 태그 정렬에 반영했습니다.",
+        "공식 구역 D를 추천 범위로 사용할 수 있습니다.",
+        "RAG 답변을 참고 근거로 보강했습니다.",
+        "근거 후기 3개를 함께 반환했습니다."
+      ],
+      "cautions": [
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "701",
+          "theaterName": "세종문화회관 대극장",
+          "musicalTitle": "웃는 남자",
+          "seasonLabel": "2025",
+          "seat": "1층 D구역 6열 8번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 5,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "데아 동선이 왼쪽에 자주 붙어서 D구역 왼블은 표정과 동선 보기 좋았습니다."
+        },
+        {
+          "id": "702",
+          "theaterName": "세종문화회관 대극장",
+          "musicalTitle": "웃는 남자",
+          "seasonLabel": "2025",
+          "seat": "1층 E구역 8열 18번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 3,
+            "stageVisibility": 4
+          },
+          "tags": ["시야좋음"],
+          "content": "중앙이라 전체 시야는 좋지만 데아 동선 체감은 왼블보다 덜했습니다."
+        },
+        {
+          "id": "703",
+          "theaterName": "세종문화회관 대극장",
+          "musicalTitle": "웃는 남자",
+          "seasonLabel": "2025",
+          "seat": "1층 F구역 1열 28번",
+          "ratings": {
+            "view": 2,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 4,
+            "stageVisibility": 2
+          },
+          "tags": ["시야방해", "사이드시야"],
+          "content": "우블 앞쪽은 난간과 스피커 가림 때문에 데아가 오른쪽에 와도 놓치는 장면이 있었습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "세종문화회관 대극장",
+        "musicalTitle": "웃는 남자",
+        "seasonLabel": null,
+        "seatFloor": null,
+        "seatSection": null,
+        "seatRow": null,
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["expression", "stageVisibility"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "ok",
+      "ragAnswer": "E구역 중앙블록 위주로 보는 편이 좋습니다."
+    }
+  },
+  {
+    "request": {
+      "question": "지앤하 민영루시 최애라서 1층 우블 4열, 1층 중블 10열 중에서 고민중이야",
+      "theaterName": "두산아트센터 연강홀",
+      "musicalTitle": "랭보",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "두산아트센터 연강홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "랭보"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "4",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "301",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "C",
+                "row": "4",
+                "number": "10"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "10",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "302",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "E",
+                "row": "10",
+                "number": "20"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "둘 중에서는 '1층 중블 10열'을 추천합니다. 민영루시를 중심으로 본다면, 가까운 사이드 앞열보다 정면에서 전체 동선과 등장 장면을 안정적으로 보는 쪽이 낫습니다. '1층 중블 10열'은 장점은 정면 시야라 무대 전체와 동선을 안정적으로 보기 좋습니다. 단점은 앞열보다 표정 집중감은 덜합니다. '1층 우블 4열'은 장점은 앞열감이 있고 배우 표정을 가까이 볼 수 있습니다. 단점은 한쪽으로 치우쳐 반대편 장면을 따라가기 불편할 수 있습니다.",
+      "officialSection": "E",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "1층 중블 10열의 후기 평가가 가장 높았습니다.",
+        "1층 우블 4열은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "1층 중블 10열은 정확히 맞는 후기 1개를 우선 반영했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "302",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 E구역 10열 20번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+        },
+        {
+          "id": "301",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 C구역 4열 10번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 4,
+            "stageVisibility": 4
+          },
+          "tags": ["사이드시야"],
+          "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "두산아트센터 연강홀",
+        "musicalTitle": "랭보",
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": null,
+        "seatRow": "10",
+        "seatNumber": null,
+        "side": "center",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["expression", "stageVisibility"],
+        "budget": null
+      },
+      "mcpStatus": "fallback",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "애배 홍광호지킬이면 1층 우블 4열, 1층 중블 10열 중 어디가 나아?",
+      "theaterName": "두산아트센터 연강홀",
+      "musicalTitle": "랭보",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "두산아트센터 연강홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "랭보"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "4",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "301",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "C",
+                "row": "4",
+                "number": "10"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "10",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "302",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "E",
+                "row": "10",
+                "number": "20"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "둘 중에서는 '1층 중블 10열'을 추천합니다. 홍광호지킬를 중심으로 본다면, 가까운 사이드 앞열보다 정면에서 전체 동선과 등장 장면을 안정적으로 보는 쪽이 낫습니다. '1층 중블 10열'은 장점은 정면 시야라 무대 전체와 동선을 안정적으로 보기 좋습니다. 단점은 앞열보다 표정 집중감은 덜합니다. '1층 우블 4열'은 장점은 앞열감이 있고 배우 표정을 가까이 볼 수 있습니다. 단점은 한쪽으로 치우쳐 반대편 장면을 따라가기 불편할 수 있습니다.",
+      "officialSection": "E",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "1층 중블 10열의 후기 평가가 가장 높았습니다.",
+        "1층 우블 4열은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "1층 중블 10열은 정확히 맞는 후기 1개를 우선 반영했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "302",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 E구역 10열 20번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+        },
+        {
+          "id": "301",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 C구역 4열 10번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 4,
+            "stageVisibility": 4
+          },
+          "tags": ["사이드시야"],
+          "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "두산아트센터 연강홀",
+        "musicalTitle": "랭보",
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": null,
+        "seatRow": "10",
+        "seatNumber": null,
+        "side": "center",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["expression", "stageVisibility"],
+        "budget": null
+      },
+      "mcpStatus": "fallback",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "쿄윈 보러 가는데 1층 우블 4열, 1층 중블 10열 중 어디가 나아?",
+      "theaterName": "두산아트센터 연강홀",
+      "musicalTitle": "랭보",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "두산아트센터 연강홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "랭보"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "4",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "301",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "C",
+                "row": "4",
+                "number": "10"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "10",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "302",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "E",
+                "row": "10",
+                "number": "20"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "둘 중에서는 '1층 중블 10열'을 추천합니다. 쿄윈를 중심으로 본다면, 가까운 사이드 앞열보다 정면에서 전체 동선과 등장 장면을 안정적으로 보는 쪽이 낫습니다. '1층 중블 10열'은 장점은 정면 시야라 무대 전체와 동선을 안정적으로 보기 좋습니다. 단점은 앞열보다 표정 집중감은 덜합니다. '1층 우블 4열'은 장점은 앞열감이 있고 배우 표정을 가까이 볼 수 있습니다. 단점은 한쪽으로 치우쳐 반대편 장면을 따라가기 불편할 수 있습니다.",
+      "officialSection": "E",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "1층 중블 10열의 후기 평가가 가장 높았습니다.",
+        "1층 우블 4열은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "1층 중블 10열은 정확히 맞는 후기 1개를 우선 반영했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "302",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 E구역 10열 20번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+        },
+        {
+          "id": "301",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 C구역 4열 10번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 4,
+            "stageVisibility": 4
+          },
+          "tags": ["사이드시야"],
+          "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "두산아트센터 연강홀",
+        "musicalTitle": "랭보",
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": null,
+        "seatRow": "10",
+        "seatNumber": null,
+        "side": "center",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["expression", "stageVisibility"],
+        "budget": null
+      },
+      "mcpStatus": "fallback",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "쿄윈 보러가는데 1층 우블 4열, 1층 중블 10열 중 어디가 나아?",
+      "theaterName": "두산아트센터 연강홀",
+      "musicalTitle": "랭보",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "두산아트센터 연강홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "랭보"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "4",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "301",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "C",
+                "row": "4",
+                "number": "10"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "10",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "302",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "E",
+                "row": "10",
+                "number": "20"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "둘 중에서는 '1층 중블 10열'을 추천합니다. 쿄윈를 중심으로 본다면, 가까운 사이드 앞열보다 정면에서 전체 동선과 등장 장면을 안정적으로 보는 쪽이 낫습니다. '1층 중블 10열'은 장점은 정면 시야라 무대 전체와 동선을 안정적으로 보기 좋습니다. 단점은 앞열보다 표정 집중감은 덜합니다. '1층 우블 4열'은 장점은 앞열감이 있고 배우 표정을 가까이 볼 수 있습니다. 단점은 한쪽으로 치우쳐 반대편 장면을 따라가기 불편할 수 있습니다.",
+      "officialSection": "E",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "1층 중블 10열의 후기 평가가 가장 높았습니다.",
+        "1층 우블 4열은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "1층 중블 10열은 정확히 맞는 후기 1개를 우선 반영했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "302",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 E구역 10열 20번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+        },
+        {
+          "id": "301",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 C구역 4열 10번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 4,
+            "stageVisibility": 4
+          },
+          "tags": ["사이드시야"],
+          "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "두산아트센터 연강홀",
+        "musicalTitle": "랭보",
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": null,
+        "seatRow": "10",
+        "seatNumber": null,
+        "side": "center",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["expression", "stageVisibility"],
+        "budget": null
+      },
+      "mcpStatus": "fallback",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "쿄윈보러가는데 1층 우블 4열, 1층 중블 10열 중 어디가 나아?",
+      "theaterName": "두산아트센터 연강홀",
+      "musicalTitle": "랭보",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "두산아트센터 연강홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "랭보"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "4",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "301",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "C",
+                "row": "4",
+                "number": "10"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "10",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "302",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "E",
+                "row": "10",
+                "number": "20"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "둘 중에서는 '1층 중블 10열'을 추천합니다. 쿄윈를 중심으로 본다면, 가까운 사이드 앞열보다 정면에서 전체 동선과 등장 장면을 안정적으로 보는 쪽이 낫습니다. '1층 중블 10열'은 장점은 정면 시야라 무대 전체와 동선을 안정적으로 보기 좋습니다. 단점은 앞열보다 표정 집중감은 덜합니다. '1층 우블 4열'은 장점은 앞열감이 있고 배우 표정을 가까이 볼 수 있습니다. 단점은 한쪽으로 치우쳐 반대편 장면을 따라가기 불편할 수 있습니다.",
+      "officialSection": "E",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "1층 중블 10열의 후기 평가가 가장 높았습니다.",
+        "1층 우블 4열은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "1층 중블 10열은 정확히 맞는 후기 1개를 우선 반영했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "302",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 E구역 10열 20번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+        },
+        {
+          "id": "301",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 C구역 4열 10번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 4,
+            "stageVisibility": 4
+          },
+          "tags": ["사이드시야"],
+          "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "두산아트센터 연강홀",
+        "musicalTitle": "랭보",
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": null,
+        "seatRow": "10",
+        "seatNumber": null,
+        "side": "center",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["expression", "stageVisibility"],
+        "budget": null
+      },
+      "mcpStatus": "fallback",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "졔르윈 위주로 볼 건데 1층 우블 4열, 1층 중블 10열 중 어디가 나아?",
+      "theaterName": "두산아트센터 연강홀",
+      "musicalTitle": "랭보",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 5,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "두산아트센터 연강홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "랭보"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "4",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "301",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "C",
+                "row": "4",
+                "number": "10"
+              },
+              "ratings": {
+                "view": 4,
+                "sound": 4,
+                "comfort": 3,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "사이드시야"
+                }
+              ],
+              "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": "10",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "302",
+              "theater": {
+                "name": "두산아트센터 연강홀"
+              },
+              "musical": {
+                "title": "랭보"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "1층",
+                "section": "E",
+                "row": "10",
+                "number": "20"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 4,
+                "expression": 4,
+                "stageVisibility": 5
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+            }
+          ],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "두산아트센터 연강홀",
+          "musical": "랭보",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "expression",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "둘 중에서는 '1층 중블 10열'을 추천합니다. 졔르윈를 중심으로 본다면, 가까운 사이드 앞열보다 정면에서 전체 동선과 등장 장면을 안정적으로 보는 쪽이 낫습니다. '1층 중블 10열'은 장점은 정면 시야라 무대 전체와 동선을 안정적으로 보기 좋습니다. 단점은 앞열보다 표정 집중감은 덜합니다. '1층 우블 4열'은 장점은 앞열감이 있고 배우 표정을 가까이 볼 수 있습니다. 단점은 한쪽으로 치우쳐 반대편 장면을 따라가기 불편할 수 있습니다.",
+      "officialSection": "E",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "1층 중블 10열의 후기 평가가 가장 높았습니다.",
+        "1층 우블 4열은 정확히 맞는 후기 1개를 우선 반영했습니다.",
+        "1층 중블 10열은 정확히 맞는 후기 1개를 우선 반영했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "일부 근거에 시야방해나 사이드 시야 태그가 있어 예매 전 좌석표를 확인하세요."
+      ],
+      "evidenceReviews": [
+        {
+          "id": "302",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 E구역 10열 20번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 4,
+            "expression": 4,
+            "stageVisibility": 5
+          },
+          "tags": ["시야좋음"],
+          "content": "중블이라 무대와 자막을 같이 보기 편했고 자첫이어도 흐름 따라가기 좋았습니다."
+        },
+        {
+          "id": "301",
+          "theaterName": "두산아트센터 연강홀",
+          "musicalTitle": "랭보",
+          "seasonLabel": "2025",
+          "seat": "1층 C구역 4열 10번",
+          "ratings": {
+            "view": 4,
+            "sound": 4,
+            "comfort": 3,
+            "expression": 4,
+            "stageVisibility": 4
+          },
+          "tags": ["사이드시야"],
+          "content": "앞열이라 표정은 잘 보이지만 우블이라 자막과 무대를 번갈아 보기에는 시선 이동이 있습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "두산아트센터 연강홀",
+        "musicalTitle": "랭보",
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": null,
+        "seatRow": "10",
+        "seatNumber": null,
+        "side": "center",
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["expression", "stageVisibility"],
+        "budget": null
+      },
+      "mcpStatus": "fallback",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "블루스퀘어 팬텀 2층 시야 좋고 편한 자리 추천해줘",
+      "theaterName": "블루스퀘어 신한카드홀",
+      "musicalTitle": null,
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 3,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "블루스퀘어 신한카드홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "팬텀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": "팬텀",
+          "seasonLabel": null,
+          "seatFloor": "2층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "10",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "팬텀"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "2층",
+                "section": "B",
+                "row": "3",
+                "number": "12"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 5,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중앙에 가까워 시야가 안정적이고 오래 앉기에도 괜찮았습니다."
+            }
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rag/questions",
+        "body": {
+          "question": "블루스퀘어 팬텀 2층 시야 좋고 편한 자리 추천해줘",
+          "limit": 10
+        },
+        "result": {
+          "answer": "블루스퀘어 2층 3열 시야는 무난한 편이에요. 무대 전체는 따라가기 괜찮지만 표정은 오글이 있는 쪽이 안전합니다."
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "블루스퀘어 2층 3열 시야는 무난한 편이에요. 무대 전체는 따라가기 괜찮지만 표정은 오글이 있는 쪽이 안전합니다.",
+      "officialSection": "B",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "블루스퀘어 신한카드홀 후기를 우선 검색했습니다.",
+        "팬텀 후기를 우선 검색했습니다.",
+        "view, comfort 조건을 평점과 태그 정렬에 반영했습니다.",
+        "공식 구역 B를 추천 범위로 사용할 수 있습니다.",
+        "RAG 답변을 참고 근거로 보강했습니다.",
+        "근거 후기 1개를 함께 반환했습니다."
+      ],
+      "cautions": ["근거 후기가 적어 추천 확신도가 높지 않습니다."],
+      "evidenceReviews": [
+        {
+          "id": "10",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "팬텀",
+          "seasonLabel": "2025",
+          "seat": "2층 B구역 3열 12번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 5,
+            "expression": 4,
+            "stageVisibility": 4
+          },
+          "tags": ["시야좋음"],
+          "content": "중앙에 가까워 시야가 안정적이고 오래 앉기에도 괜찮았습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "블루스퀘어 신한카드홀",
+        "musicalTitle": "팬텀",
+        "seasonLabel": null,
+        "seatFloor": "2층",
+        "seatSection": null,
+        "seatRow": null,
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view", "comfort"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "ok",
+      "ragAnswer": "블루스퀘어 2층 3열 시야는 무난한 편이에요. 무대 전체는 따라가기 괜찮지만 표정은 오글이 있는 쪽이 안전합니다."
+    }
+  },
+  {
+    "request": {
+      "question": "신카홀 2층 시야 어때?",
+      "theaterName": null,
+      "musicalTitle": null,
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 3,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "15",
+            "name": "TOM 1관"
+          },
+          {
+            "id": "16",
+            "name": "TOM 2관"
+          },
+          {
+            "id": "45",
+            "name": "블루스퀘어 신한카드홀"
+          },
+          {
+            "id": "50",
+            "name": "세종문화회관 대극장"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": []
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": "2층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rag/questions",
+        "body": {
+          "question": "신카홀 2층 시야 어때?",
+          "limit": 10
+        },
+        "result": {}
+      }
+    ],
+    "expected": {
+      "recommendation": "블루스퀘어 신한카드홀 2층는 아직 참고할 만한 후기가 부족합니다. 층이나 구역 정도로 조금 넓게 물어보면 더 안정적으로 볼 수 있어요.",
+      "officialSection": null,
+      "descriptiveBlock": null,
+      "direction": "근거 후기 중심",
+      "reasons": [
+        "블루스퀘어 신한카드홀 후기를 우선 검색했습니다.",
+        "view 조건을 평점과 태그 정렬에 반영했습니다.",
+        "근거 후기 0개를 함께 반환했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "공식 구역이 없거나 부족해 설명용 블록으로만 안내합니다."
+      ],
+      "evidenceReviews": [],
+      "filters": {
+        "theaterName": "블루스퀘어 신한카드홀",
+        "musicalTitle": null,
+        "seasonLabel": null,
+        "seatFloor": "2층",
+        "seatSection": null,
+        "seatRow": null,
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "empty",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "세종 1층 시야방해 몇열까지야?",
+      "theaterName": null,
+      "musicalTitle": null,
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 3,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "15",
+            "name": "TOM 1관"
+          },
+          {
+            "id": "16",
+            "name": "TOM 2관"
+          },
+          {
+            "id": "45",
+            "name": "블루스퀘어 신한카드홀"
+          },
+          {
+            "id": "50",
+            "name": "세종문화회관 대극장"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": []
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": "시야방해",
+          "hasObstruction": true,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rag/questions",
+        "body": {
+          "question": "세종 1층 시야방해 몇열까지야?",
+          "limit": 10
+        },
+        "result": {}
+      }
+    ],
+    "expected": {
+      "recommendation": "세종문화회관 대극장 1층에서는 시야방해가 몇 열까지 있는지 확인할 만한 후기를 찾지 못했습니다.",
+      "officialSection": null,
+      "descriptiveBlock": null,
+      "direction": "근거 후기 중심",
+      "reasons": [
+        "세종문화회관 대극장 후기를 우선 검색했습니다.",
+        "view, lowObstruction 조건을 평점과 태그 정렬에 반영했습니다.",
+        "근거 후기 0개를 함께 반환했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "공식 구역이 없거나 부족해 설명용 블록으로만 안내합니다."
+      ],
+      "evidenceReviews": [],
+      "filters": {
+        "theaterName": "세종문화회관 대극장",
+        "musicalTitle": null,
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": null,
+        "seatRow": null,
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view", "lowObstruction"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "empty",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "티오엠 2관 1층 시야 어때?",
+      "theaterName": null,
+      "musicalTitle": null,
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 3,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "15",
+            "name": "TOM 1관"
+          },
+          {
+            "id": "16",
+            "name": "TOM 2관"
+          },
+          {
+            "id": "45",
+            "name": "블루스퀘어 신한카드홀"
+          },
+          {
+            "id": "50",
+            "name": "세종문화회관 대극장"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": []
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "TOM 2관",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [],
+          "hasNext": false
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rag/questions",
+        "body": {
+          "question": "티오엠 2관 1층 시야 어때?",
+          "limit": 10
+        },
+        "result": {}
+      }
+    ],
+    "expected": {
+      "recommendation": "TOM 2관 1층는 아직 참고할 만한 후기가 부족합니다. 층이나 구역 정도로 조금 넓게 물어보면 더 안정적으로 볼 수 있어요.",
+      "officialSection": null,
+      "descriptiveBlock": null,
+      "direction": "근거 후기 중심",
+      "reasons": [
+        "TOM 2관 후기를 우선 검색했습니다.",
+        "view 조건을 평점과 태그 정렬에 반영했습니다.",
+        "근거 후기 0개를 함께 반환했습니다."
+      ],
+      "cautions": [
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "공식 구역이 없거나 부족해 설명용 블록으로만 안내합니다."
+      ],
+      "evidenceReviews": [],
+      "filters": {
+        "theaterName": "TOM 2관",
+        "musicalTitle": null,
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": null,
+        "seatRow": null,
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "empty",
+      "ragAnswer": null
+    }
+  },
+  {
+    "request": {
+      "question": "블퀘 2층 3열 괜찮아?",
+      "theaterName": null,
+      "musicalTitle": null,
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [],
+      "budget": null,
+      "limit": 3,
+      "useRag": true
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "name": "블루스퀘어 신한카드홀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "1",
+            "title": "팬텀"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": "2층",
+          "seatSection": null,
+          "seatRow": "3",
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": [
+            {
+              "id": "10",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "팬텀"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "2층",
+                "section": "B",
+                "row": "3",
+                "number": "12"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 5,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중앙에 가까워 시야가 안정적이고 오래 앉기에도 괜찮았습니다."
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "블루스퀘어 신한카드홀",
+          "musical": null,
+          "seasonLabel": null,
+          "seatFloor": "2층",
+          "seatSection": null,
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": [
+            {
+              "id": "10",
+              "theater": {
+                "name": "블루스퀘어 신한카드홀"
+              },
+              "musical": {
+                "title": "팬텀"
+              },
+              "performance": {
+                "seasonLabel": "2025"
+              },
+              "seat": {
+                "floor": "2층",
+                "section": "B",
+                "row": "3",
+                "number": "12"
+              },
+              "ratings": {
+                "view": 5,
+                "sound": 4,
+                "comfort": 5,
+                "expression": 4,
+                "stageVisibility": 4
+              },
+              "tags": [
+                {
+                  "name": "시야좋음"
+                }
+              ],
+              "content": "중앙에 가까워 시야가 안정적이고 오래 앉기에도 괜찮았습니다."
+            }
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rag/questions",
+        "body": {
+          "question": "블퀘 2층 3열 괜찮아?",
+          "limit": 10
+        },
+        "result": {
+          "answer": "블루스퀘어 2층 3열 시야는 무난한 편이에요. 무대 전체는 따라가기 괜찮지만 표정은 오글이 있는 쪽이 안전합니다."
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "블루스퀘어 2층 3열 시야는 무난한 편이에요. 무대 전체는 따라가기 괜찮지만 표정은 오글이 있는 쪽이 안전합니다.",
+      "officialSection": "B",
+      "descriptiveBlock": "center",
+      "direction": "중앙블록",
+      "reasons": [
+        "블루스퀘어 신한카드홀 후기를 우선 검색했습니다.",
+        "view 조건을 평점과 태그 정렬에 반영했습니다.",
+        "공식 구역 B를 추천 범위로 사용할 수 있습니다.",
+        "RAG 답변을 참고 근거로 보강했습니다.",
+        "근거 후기 1개를 함께 반환했습니다."
+      ],
+      "cautions": ["근거 후기가 적어 추천 확신도가 높지 않습니다."],
+      "evidenceReviews": [
+        {
+          "id": "10",
+          "theaterName": "블루스퀘어 신한카드홀",
+          "musicalTitle": "팬텀",
+          "seasonLabel": "2025",
+          "seat": "2층 B구역 3열 12번",
+          "ratings": {
+            "view": 5,
+            "sound": 4,
+            "comfort": 5,
+            "expression": 4,
+            "stageVisibility": 4
+          },
+          "tags": ["시야좋음"],
+          "content": "중앙에 가까워 시야가 안정적이고 오래 앉기에도 괜찮았습니다."
+        }
+      ],
+      "filters": {
+        "theaterName": "블루스퀘어 신한카드홀",
+        "musicalTitle": null,
+        "seasonLabel": null,
+        "seatFloor": "2층",
+        "seatSection": null,
+        "seatRow": "3",
+        "seatNumber": null,
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "ok",
+      "ragAnswer": "블루스퀘어 2층 3열 시야는 무난한 편이에요. 무대 전체는 따라가기 괜찮지만 표정은 오글이 있는 쪽이 안전합니다."
+    }
+  },
+  {
+    "request": {
+      "question": "선택한 두 좌석을 실제 후기만으로 비교해줘",
+      "theaterName": "세종문화회관 대극장",
+      "musicalTitle": "웃는 남자",
+      "seasonLabel": null,
+      "priorities": [],
+      "candidates": [
+        {
+          "floor": "1층",
+          "section": "OP",
+          "row": "1",
+          "seatNumber": "8",
+          "musicalTitle": null,
+          "seasonLabel": null
+        },
+        {
+          "floor": "1층",
+          "section": "OP",
+          "row": "1",
+          "seatNumber": "9",
+          "musicalTitle": null,
+          "seasonLabel": null
+        }
+      ],
+      "budget": null,
+      "limit": 5,
+      "useRag": false
+    },
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/theaters",
+        "params": null,
+        "result": [
+          {
+            "id": "50",
+            "name": "세종문화회관 대극장"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/musicals",
+        "params": null,
+        "result": [
+          {
+            "id": "20",
+            "title": "웃는 남자"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": "웃는 남자",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": "OP",
+          "seatRow": "1",
+          "seatNumber": "8",
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": "웃는 남자",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": "OP",
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": "웃는 남자",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": "OP",
+          "seatRow": "1",
+          "seatNumber": "9",
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 10
+        },
+        "result": {
+          "items": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/seat-reviews/search",
+        "params": {
+          "theater": "세종문화회관 대극장",
+          "musical": "웃는 남자",
+          "seasonLabel": null,
+          "seatFloor": "1층",
+          "seatSection": "OP",
+          "seatRow": null,
+          "seatNumber": null,
+          "tag": null,
+          "hasObstruction": null,
+          "sort": "view",
+          "page": 1,
+          "limit": 50
+        },
+        "result": {
+          "items": []
+        }
+      }
+    ],
+    "expected": {
+      "recommendation": "'1층 OP구역 1열 8번', '1층 OP구역 1열 9번'의 동일 좌석 후기가 없어 아직 우열을 판단할 후기가 부족합니다. 인접 좌석이나 같은 구역 후기는 별도 참고 자료로 볼 수 있지만, 그 후기만으로 선택한 좌석의 장단점을 만들지는 않았습니다.",
+      "officialSection": null,
+      "descriptiveBlock": null,
+      "direction": "근거 후기 중심",
+      "reasons": [
+        "후보 좌석 2개를 각각 검색해서 비교했습니다.",
+        "동일 좌석 후기가 없는 후보는 점수만으로 우열을 정하지 않았습니다.",
+        "1층 OP구역 1열 8번은 참고할 후기 자체가 없습니다.",
+        "1층 OP구역 1열 9번은 참고할 후기 자체가 없습니다."
+      ],
+      "cautions": [
+        "1층 OP구역 1열 8번, 1층 OP구역 1열 9번의 동일 좌석 후기가 없어 비교를 보류했습니다.",
+        "근거 후기가 적어 추천 확신도가 높지 않습니다.",
+        "공식 구역이 없거나 부족해 설명용 블록으로만 안내합니다."
+      ],
+      "evidenceReviews": [],
+      "filters": {
+        "theaterName": "세종문화회관 대극장",
+        "musicalTitle": "웃는 남자",
+        "seasonLabel": null,
+        "seatFloor": "1층",
+        "seatSection": "OP",
+        "seatRow": "1",
+        "seatNumber": "8",
+        "side": null,
+        "centerCore": false,
+        "aisleBlock": null,
+        "aisleOffset": null,
+        "priorities": ["view"],
+        "budget": null
+      },
+      "mcpStatus": "ok",
+      "ragStatus": "skipped",
+      "ragAnswer": null
+    }
+  }
+]

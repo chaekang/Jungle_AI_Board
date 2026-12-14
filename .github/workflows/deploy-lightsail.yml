@@ -29,24 +29,17 @@ jobs:
             apps/nest-api/package-lock.json
             apps/web-react/package-lock.json
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: |
-            apps/fastapi-api/requirements.txt
-            apps/fastapi-api/requirements-dev.txt
-
       - name: Install dependencies
         run: |
           npm --prefix apps/nest-api ci
           npm --prefix apps/nest-api exec -- prisma generate --schema=apps/nest-api/prisma/schema.prisma
           npm --prefix apps/web-react ci
-          python -m pip install -r apps/fastapi-api/requirements-dev.txt
 
       - name: Test
         run: npm test
+
+      - name: Test Agent and MCP HTTP integration
+        run: npm --prefix apps/nest-api run test:e2e -- --runInBand agent.e2e-spec.ts
 
       - name: Build applications
         run: npm run build
@@ -99,8 +92,6 @@ jobs:
             --exclude='node_modules/' \
             --exclude='dist/' \
             --exclude='coverage/' \
-            --exclude='.pytest_cache/' \
-            --exclude='pytest-cache-files-*/' \
             -e 'ssh -i ~/.ssh/lightsail -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=3' \
             ./ "$LIGHTSAIL_USER@$LIGHTSAIL_HOST:/opt/jungle-ai-board/"
 

@@ -7,5 +7,6 @@ import { MetadataService } from './metadata.service';
   imports: [DatabaseModule],
   controllers: [MetadataController],
   providers: [MetadataService],
+  exports: [MetadataService],
 })
 export class MetadataModule {}
