@@ -510,7 +510,7 @@ export default function TheaterReviewsPage() {
         <header className="theater-reviews-header">
           <div>
             <Link className="theater-reviews-back-link" to="/">
-              전체 후기
+              검색 홈
             </Link>
             <h1>{theaterName}</h1>
             <p>이 극장의 좌석 후기만 모아 보고, 좌석 위치와 태그로 좁혀볼 수 있습니다.</p>
