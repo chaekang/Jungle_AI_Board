@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom"
 import { getCurrentUser } from "./features/auth/api"
 import AuthPage from "./features/auth/AuthPage"
-import ReviewBoardPage from "./features/reviews/ReviewBoardPage"
+import SearchPage from "./features/search/SearchPage"
 
 const ReviewCreatePage = lazy(() => import("./features/reviews/ReviewCreatePage"))
 const TheaterReviewsPage = lazy(() => import("./features/reviews/TheaterReviewsPage"))
@@ -64,7 +64,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<ReviewBoardPage />} />
+        <Route path="/" element={<SearchPage />} />
         <Route
           path="/theaters/:theaterId"
           element={

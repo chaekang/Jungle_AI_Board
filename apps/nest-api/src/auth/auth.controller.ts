@@ -4,11 +4,13 @@ import {
   Controller,
   Get,
   HttpCode,
+  Logger,
   Optional,
   Post,
   Query,
   Req,
   Res,
+  ServiceUnavailableException,
   UseGuards,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -16,6 +18,7 @@ import type { CookieOptions, Request, Response } from 'express';
 import type { AuthenticatedUser } from 'src/common/interfaces/authenticated-user.interface';
 import {
   ACCESS_TOKEN_COOKIE,
+  GOOGLE_OAUTH_STATE_COOKIE,
   REFRESH_TOKEN_COOKIE,
   extractCookieValue,
 } from './auth-cookie.utils';
@@ -25,7 +28,10 @@ import { PasswordResetConfirmDto } from './dto/password-reset-confirm.dto';
 import { PasswordResetRequestDto } from './dto/password-reset-request.dto';
 import { RegisterDto } from './dto/register.dto';
 import { AuthService, type AuthenticatedSessionResult } from './auth.service';
-import { GoogleOAuthService } from './google-oauth.service';
+import {
+  GOOGLE_OAUTH_STATE_TTL_MS,
+  GoogleOAuthService,
+} from './google-oauth.service';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { LoginRateLimitGuard } from './login-rate-limit.guard';
 
@@ -33,6 +39,8 @@ type SameSiteOption = CookieOptions['sameSite'];
 
 @Controller('auth')
 export class AuthController {
+  private readonly logger = new Logger(AuthController.name);
+
   constructor(
     private readonly authService: AuthService,
     private readonly googleOAuthService: GoogleOAuthService,
@@ -94,9 +102,28 @@ export class AuthController {
     @Query('redirectTo') redirectTo: string | undefined,
     @Res() response: Response,
   ) {
-    response.redirect(
-      this.googleOAuthService.createAuthorizationUrl(redirectTo),
-    );
+    response.setHeader('Cache-Control', 'no-store');
+
+    try {
+      const { url, state } =
+        this.googleOAuthService.createAuthorizationRequest(redirectTo);
+      response.cookie(GOOGLE_OAUTH_STATE_COOKIE, state, {
+        ...this.createBaseCookieOptions(),
+        sameSite: 'lax',
+        maxAge: GOOGLE_OAUTH_STATE_TTL_MS,
+      });
+      response.redirect(url);
+    } catch (error) {
+      if (!(error instanceof ServiceUnavailableException)) throw error;
+
+      this.logger.warn(error.message);
+      response.redirect(
+        this.googleOAuthService.createFrontendOAuthErrorUrl(
+          'google-unconfigured',
+          redirectTo,
+        ),
+      );
+    }
   }
 
   @Get('google/callback')
@@ -107,22 +134,55 @@ export class AuthController {
     @Req() request: Request,
     @Res() response: Response,
   ) {
-    if (oauthError) {
-      response.redirect(this.googleOAuthService.createFrontendOAuthErrorUrl());
-      return;
+    response.setHeader('Cache-Control', 'no-store');
+    response.setHeader('Referrer-Policy', 'no-referrer');
+    let redirectTo: string | undefined;
+
+    try {
+      const browserState = extractCookieValue(
+        request,
+        GOOGLE_OAUTH_STATE_COOKIE,
+      );
+      redirectTo = this.googleOAuthService.verifyState(
+        state,
+        browserState,
+      ).redirectTo;
+      response.clearCookie(GOOGLE_OAUTH_STATE_COOKIE, {
+        ...this.createBaseCookieOptions(),
+        sameSite: 'lax',
+      });
+
+      if (oauthError) {
+        response.redirect(
+          this.googleOAuthService.createFrontendOAuthErrorUrl(
+            oauthError === 'access_denied' ? 'google-cancelled' : 'google',
+            redirectTo,
+          ),
+        );
+        return;
+      }
+
+      const profile =
+        await this.googleOAuthService.exchangeCodeForProfile(code);
+      const result = await this.authService.loginWithGoogle(
+        profile,
+        this.getRequestContext(request),
+      );
+      this.setAuthCookies(response, result);
+      response.redirect(
+        this.googleOAuthService.createFrontendRedirectUrl(redirectTo),
+      );
+    } catch (error) {
+      this.logger.warn('Google login could not be completed.');
+      response.redirect(
+        this.googleOAuthService.createFrontendOAuthErrorUrl(
+          error instanceof ServiceUnavailableException
+            ? 'google-unconfigured'
+            : 'google',
+          redirectTo,
+        ),
+      );
     }
-
-    const { redirectTo } = this.googleOAuthService.verifyState(state);
-    const profile = await this.googleOAuthService.exchangeCodeForProfile(code);
-    const result = await this.authService.loginWithGoogle(
-      profile,
-      this.getRequestContext(request),
-    );
-
-    this.setAuthCookies(response, result);
-    response.redirect(
-      this.googleOAuthService.createFrontendRedirectUrl(redirectTo),
-    );
   }
 
   @Post('password-reset/request')

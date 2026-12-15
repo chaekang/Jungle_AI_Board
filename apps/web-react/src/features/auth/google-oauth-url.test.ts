@@ -12,4 +12,8 @@ assertEqual(url.origin, "http://localhost:3000")
 assertEqual(url.pathname, "/auth/google")
 assertEqual(url.searchParams.get("redirectTo"), "/theaters/50")
 
+const searchReturnUrl = new URL(getGoogleLoginUrl("/?q=팬텀&view=all"))
+assertEqual(searchReturnUrl.searchParams.get("redirectTo"), "/?q=팬텀&view=all")
+assertEqual(searchReturnUrl.searchParams.has("view"), false)
+
 console.log("google oauth url tests passed.")

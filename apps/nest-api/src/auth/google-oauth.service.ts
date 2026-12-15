@@ -5,17 +5,20 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { createHmac, timingSafeEqual } from 'crypto';
+import { createHmac, randomBytes, timingSafeEqual } from 'crypto';
 
 const GOOGLE_AUTHORIZATION_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const GOOGLE_USERINFO_URL = 'https://www.googleapis.com/oauth2/v3/userinfo';
-const STATE_TTL_MS = 10 * 60 * 1000;
+export const GOOGLE_OAUTH_STATE_TTL_MS = 10 * 60 * 1000;
 const DEFAULT_WEB_APP_ORIGIN = 'http://localhost:5173';
+
+type GoogleOAuthError = 'google' | 'google-cancelled' | 'google-unconfigured';
 
 type GoogleOAuthStatePayload = {
   redirectTo: string;
   exp: number;
+  nonce: string;
 };
 
 type GoogleTokenResponse = {
@@ -42,9 +45,11 @@ export type GoogleOAuthProfile = {
 export class GoogleOAuthService {
   constructor(private readonly configService: ConfigService) {}
 
-  createAuthorizationUrl(redirectTo?: string) {
+  createAuthorizationRequest(redirectTo?: string) {
     const clientId = this.getRequiredConfig('GOOGLE_OAUTH_CLIENT_ID');
     const redirectUri = this.getRequiredConfig('GOOGLE_OAUTH_REDIRECT_URI');
+    this.getRequiredConfig('GOOGLE_OAUTH_CLIENT_SECRET');
+    const state = this.createState(redirectTo);
     const authorizationUrl = new URL(GOOGLE_AUTHORIZATION_URL);
 
     authorizationUrl.searchParams.set('client_id', clientId);
@@ -52,13 +57,13 @@ export class GoogleOAuthService {
     authorizationUrl.searchParams.set('response_type', 'code');
     authorizationUrl.searchParams.set('scope', 'openid email profile');
     authorizationUrl.searchParams.set('prompt', 'select_account');
-    authorizationUrl.searchParams.set('state', this.createState(redirectTo));
+    authorizationUrl.searchParams.set('state', state);
 
-    return authorizationUrl.toString();
+    return { url: authorizationUrl.toString(), state };
   }
 
-  verifyState(state: string | undefined) {
-    if (!state) {
+  verifyState(state: string | undefined, browserState: string | undefined) {
+    if (!state || state !== browserState) {
       throw new BadRequestException('Invalid Google OAuth state');
     }
 
@@ -84,7 +89,7 @@ export class GoogleOAuthService {
   async exchangeCodeForProfile(
     code: string | undefined,
   ): Promise<GoogleOAuthProfile> {
-    if (!code?.trim()) {
+    if (typeof code !== 'string' || !code.trim()) {
       throw new BadRequestException('Google authorization code is required');
     }
 
@@ -112,9 +117,10 @@ export class GoogleOAuthService {
     return new URL(this.getSafeRedirectPath(redirectTo), origin).toString();
   }
 
-  createFrontendOAuthErrorUrl() {
+  createFrontendOAuthErrorUrl(reason: GoogleOAuthError, redirectTo?: string) {
     const url = new URL('/auth', this.createFrontendRedirectUrl('/'));
-    url.searchParams.set('oauthError', 'google');
+    url.searchParams.set('oauthError', reason);
+    url.searchParams.set('redirectTo', this.getSafeRedirectPath(redirectTo));
 
     return url.toString();
   }
@@ -168,7 +174,8 @@ export class GoogleOAuthService {
   private createState(redirectTo?: string) {
     const payload: GoogleOAuthStatePayload = {
       redirectTo: this.getSafeRedirectPath(redirectTo),
-      exp: Date.now() + STATE_TTL_MS,
+      exp: Date.now() + GOOGLE_OAUTH_STATE_TTL_MS,
+      nonce: randomBytes(24).toString('base64url'),
     };
     const encodedPayload = Buffer.from(JSON.stringify(payload)).toString(
       'base64url',
@@ -185,7 +192,8 @@ export class GoogleOAuthService {
 
       if (
         typeof parsed.redirectTo !== 'string' ||
-        typeof parsed.exp !== 'number'
+        typeof parsed.exp !== 'number' ||
+        typeof parsed.nonce !== 'string'
       ) {
         throw new Error('Invalid payload');
       }
@@ -193,6 +201,7 @@ export class GoogleOAuthService {
       return {
         redirectTo: parsed.redirectTo,
         exp: parsed.exp,
+        nonce: parsed.nonce,
       };
     } catch {
       throw new BadRequestException('Invalid Google OAuth state');
@@ -216,9 +225,9 @@ export class GoogleOAuthService {
 
   private getSafeRedirectPath(redirectTo?: string) {
     if (
-      !redirectTo ||
-      !redirectTo.startsWith('/') ||
-      redirectTo.startsWith('//')
+      typeof redirectTo !== 'string' ||
+      !/^\/(?![/\\])/.test(redirectTo) ||
+      /[\n\r\t]/.test(redirectTo)
     ) {
       return '/';
     }
@@ -244,6 +253,9 @@ export class GoogleOAuthService {
   }
 
   private getStringConfig(key: string) {
-    return this.configService.get<string>(key) ?? process.env[key];
+    return (
+      (this.configService.get<string>(key) ?? process.env[key])?.trim() ||
+      undefined
+    );
   }
 }

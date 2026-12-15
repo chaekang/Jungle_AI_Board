@@ -23,7 +23,10 @@ describe('request logging middleware', () => {
     middleware(request as never, response as never, next);
     responseListeners.get('finish')?.();
 
-    expect(response.setHeader).toHaveBeenCalledWith('x-request-id', 'request-123');
+    expect(response.setHeader).toHaveBeenCalledWith(
+      'x-request-id',
+      'request-123',
+    );
     expect(next).toHaveBeenCalled();
     expect(logger).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -32,6 +35,27 @@ describe('request logging middleware', () => {
         path: '/health',
         statusCode: 200,
       }),
+    );
+  });
+
+  it('omits request parameters from the Google login callback log', () => {
+    const logger = jest.fn();
+    const middleware = createRequestLoggingMiddleware(logger);
+    const request = {
+      method: 'GET',
+      originalUrl: '/auth/google/callback?code=test-code&state=test-state',
+      headers: {},
+    };
+    const response = {
+      statusCode: 302,
+      setHeader: jest.fn(),
+      on: jest.fn((_event: string, callback: () => void) => callback()),
+    };
+
+    middleware(request as never, response as never, jest.fn());
+
+    expect(logger).toHaveBeenCalledWith(
+      expect.objectContaining({ path: '/auth/google/callback' }),
     );
   });
 });

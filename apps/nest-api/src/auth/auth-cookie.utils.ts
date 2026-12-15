@@ -1,5 +1,6 @@
 export const ACCESS_TOKEN_COOKIE = 'jungle_access_token';
 export const REFRESH_TOKEN_COOKIE = 'jungle_refresh_token';
+export const GOOGLE_OAUTH_STATE_COOKIE = 'jungle_google_oauth_state';
 
 type RequestLike = {
   headers?: {

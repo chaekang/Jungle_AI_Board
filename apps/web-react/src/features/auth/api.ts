@@ -41,8 +41,6 @@ export function checkEmail(email: string) {
 }
 
 export function getGoogleLoginUrl(redirectTo = "/") {
-  const url = new URL(createApiUrl("/auth/google"))
-  url.searchParams.set("redirectTo", redirectTo)
-
-  return url.toString()
+  const params = new URLSearchParams({ redirectTo })
+  return createApiUrl(`/auth/google?${params}`)
 }
