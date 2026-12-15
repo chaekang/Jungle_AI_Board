@@ -25,9 +25,8 @@ describe('GoogleOAuthService', () => {
   it('creates a Google authorization URL with a signed local redirect state', () => {
     const service = createService();
 
-    const authorizationUrl = service.createAuthorizationUrl('/theaters/50');
-    const url = new URL(authorizationUrl);
-    const state = url.searchParams.get('state');
+    const request = service.createAuthorizationRequest('/theaters/50');
+    const url = new URL(request.url);
 
     expect(url.origin).toBe('https://accounts.google.com');
     expect(url.pathname).toBe('/o/oauth2/v2/auth');
@@ -39,38 +38,55 @@ describe('GoogleOAuthService', () => {
     expect(url.searchParams.get('scope')).toContain('openid');
     expect(url.searchParams.get('scope')).toContain('email');
     expect(url.searchParams.get('scope')).toContain('profile');
-    expect(state).toEqual(expect.any(String));
-    expect(service.verifyState(state ?? undefined)).toEqual({
+    expect(url.searchParams.get('state')).toBe(request.state);
+    expect(service.verifyState(request.state, request.state)).toEqual({
       redirectTo: '/theaters/50',
     });
   });
 
-  it('normalizes unsafe redirect targets before signing state', () => {
-    const service = createService();
-    const authorizationUrl = service.createAuthorizationUrl(
-      'https://evil.example',
-    );
-    const state = new URL(authorizationUrl).searchParams.get('state');
+  it.each(['https://other.example', '/\\other.example', '/\t/other.example'])(
+    'normalizes unsafe redirect target %j before signing state',
+    (target) => {
+      const service = createService();
+      const { state } = service.createAuthorizationRequest(target);
 
-    expect(service.verifyState(state ?? undefined)).toEqual({
-      redirectTo: '/',
-    });
-  });
+      expect(service.verifyState(state, state)).toEqual({
+        redirectTo: '/',
+      });
+    },
+  );
 
   it('rejects a tampered OAuth state', () => {
     const service = createService();
-    const authorizationUrl = service.createAuthorizationUrl('/reviews');
-    const state = new URL(authorizationUrl).searchParams.get('state') ?? '';
+    const { state } = service.createAuthorizationRequest('/reviews');
+    const tampered = `${state}x`;
 
-    expect(() => service.verifyState(`${state}x`)).toThrow(BadRequestException);
+    expect(() => service.verifyState(tampered, tampered)).toThrow(
+      BadRequestException,
+    );
   });
 
-  it('fails clearly when Google OAuth credentials are missing', () => {
-    const service = createService({
-      GOOGLE_OAUTH_CLIENT_ID: undefined,
-    });
+  it('accepts state only for the browser that initiated that login', () => {
+    const service = createService();
+    const { state } = service.createAuthorizationRequest('/');
+    const secondRequest = service.createAuthorizationRequest('/');
 
-    expect(() => service.createAuthorizationUrl('/')).toThrow(
+    expect(() => service.verifyState(state, undefined)).toThrow(
+      BadRequestException,
+    );
+    expect(() => service.verifyState(state, secondRequest.state)).toThrow(
+      BadRequestException,
+    );
+  });
+
+  it.each([
+    'GOOGLE_OAUTH_CLIENT_ID',
+    'GOOGLE_OAUTH_CLIENT_SECRET',
+    'GOOGLE_OAUTH_REDIRECT_URI',
+  ])('rejects an incomplete configuration (%s)', (key) => {
+    const service = createService({ [key]: '' });
+
+    expect(() => service.createAuthorizationRequest('/')).toThrow(
       ServiceUnavailableException,
     );
   });

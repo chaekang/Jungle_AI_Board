@@ -49,8 +49,7 @@ npm run test:e2e
 
 ## Google OAuth
 
-Google login uses the existing httpOnly auth cookies. Configure these values in
-`apps/nest-api/.env` before using the Google button:
+로컬에서 Google 로그인을 사용하려면 [Google Cloud의 클라이언트 화면](https://console.cloud.google.com/auth/clients)에서 유형이 **웹 애플리케이션**인 OAuth 클라이언트를 선택합니다. 승인된 리디렉션 URI에 `http://localhost:3000/auth/google/callback`을 등록한 뒤 `apps/nest-api/.env`에 아래 값을 설정합니다.
 
 ```env
 GOOGLE_OAUTH_CLIENT_ID="your-google-client-id"
@@ -60,5 +59,6 @@ GOOGLE_OAUTH_STATE_SECRET="a-long-random-state-secret"
 WEB_APP_ORIGIN="http://localhost:5173"
 ```
 
-In Google Cloud Console, add the same redirect URI:
-`http://localhost:3000/auth/google/callback`.
+설정을 바꾼 뒤 NestJS API를 다시 시작합니다. `GOOGLE_OAUTH_CLIENT_SECRET`은 서버에서만 사용합니다.
+
+배포 환경에서 `/api`를 통해 서버에 접속하는 경우에는 공개 주소에 `/api/auth/google/callback`을 붙인 값을 Google Cloud의 승인된 리디렉션 URI와 서버의 `GOOGLE_OAUTH_REDIRECT_URI`에 똑같이 설정합니다. [Google 웹 서버 OAuth 안내](https://developers.google.com/identity/protocols/oauth2/web-server)

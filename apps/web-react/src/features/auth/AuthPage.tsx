@@ -12,17 +12,34 @@ type AuthLocationState = {
 }
 
 function getSafeRedirectPath(redirectTo?: string) {
-  if (!redirectTo || !redirectTo.startsWith("/") || redirectTo.startsWith("//")) {
+  if (!redirectTo || !/^\/(?![/\\])/.test(redirectTo) || /[\n\r\t]/.test(redirectTo)) {
     return "/"
   }
 
   return redirectTo
 }
 
+function getGoogleLoginFeedback(reason: string | null) {
+  switch (reason) {
+    case "google-unconfigured":
+      return "이 서버에 Google 로그인 설정이 아직 없습니다. 이메일로 로그인할 수 있습니다."
+    case "google-cancelled":
+      return "Google 로그인을 취소했습니다."
+    case "google":
+      return "Google 로그인에 실패했습니다. 처음부터 다시 시도해 주세요."
+    default:
+      return ""
+  }
+}
+
 export default function AuthPage() {
   const location = useLocation()
   const navigate = useNavigate()
-  const redirectPath = getSafeRedirectPath((location.state as AuthLocationState | null)?.redirectTo)
+  const params = new URLSearchParams(location.search)
+  const redirectPath = getSafeRedirectPath(
+    (location.state as AuthLocationState | null)?.redirectTo ?? params.get("redirectTo") ?? undefined,
+  )
+  const googleLoginFeedback = getGoogleLoginFeedback(params.get("oauthError"))
   const [mode, setMode] = useState<"login" | "signup">("login")
   const [registerName, setRegisterName] = useState("")
   const [registerEmail, setRegisterEmail] = useState("")
@@ -60,15 +77,6 @@ export default function AuthPage() {
       isMounted = false
     }
   }, [])
-
-  useEffect(() => {
-    const params = new URLSearchParams(location.search)
-
-    if (params.get("oauthError") === "google") {
-      setMessage("")
-      setError("Google login failed. Please try again.")
-    }
-  }, [location.search])
 
   async function handleRegister(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -188,6 +196,8 @@ export default function AuthPage() {
     window.location.assign(getGoogleLoginUrl(redirectPath))
   }
 
+  const feedbackError = error || (!message && mode === "login" ? googleLoginFeedback : "")
+
   return (
     <main className="auth-page">
       <div className="auth-layout">
@@ -247,7 +257,7 @@ export default function AuthPage() {
           )}
 
           {message ? <p className="feedback success-feedback">{message}</p> : null}
-          {error ? <p className="feedback error-feedback">{error}</p> : null}
+          {feedbackError ? <p className="feedback error-feedback" role="alert">{feedbackError}</p> : null}
         </div>
       </div>
     </main>
